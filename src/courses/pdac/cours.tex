@@ -45,21 +45,21 @@
 
 
 \part{Introduction}
-
-
+ 
+ 
 \section{Modèle de calcul}
-
+ 
 \subsection{Vue générale}
 \input{nonblocking/model/overview/master}
 \input{nonblocking/model/overview/bibliography}
-
+ 
 \subsection{Modèle de communication}
 \input{nonblocking/model/memory/system}
 \input{nonblocking/model/memory/communication}
 \input{nonblocking/model/memory/testandset}
 \input{nonblocking/model/memory/fetchandadd}
 \input{nonblocking/model/memory/compareandswap}
-
+ 
 \subsection{Modèle de processus}
 \input{nonblocking/model/process/asynchrony}
 \input{nonblocking/model/process/crash}
@@ -67,12 +67,12 @@
 \input{nonblocking/model/process/experiment}
 \input{nonblocking/model/process/model}
 \input{nonblocking/model/process/execution}
-
+ 
 \section{Synchronisation non-bloquante}
-
+ 
 \subsection{Problématique}
 \input{nonblocking/nonblocking/problem/problem}
-
+ 
 \subsection{Linéarisabilité}
 \input{nonblocking/nonblocking/linearizability/sequential}
 \input{nonblocking/nonblocking/linearizability/composability}
@@ -80,7 +80,7 @@
 \input{nonblocking/nonblocking/linearizability/linearizability}
 \input{nonblocking/nonblocking/linearizability/characterization}
 \input{nonblocking/nonblocking/linearizability/example}
-
+ 
 \subsection{Vivacité non-bloquante}
 \input{nonblocking/nonblocking/liveness/localglobal}
 \input{nonblocking/nonblocking/liveness/nonblocking}
@@ -89,31 +89,31 @@
 \input{nonblocking/nonblocking/liveness/lockfree}
 \input{nonblocking/nonblocking/liveness/starvationfree}
 \input{nonblocking/nonblocking/liveness/deadlockfree}
-
-
+ 
+ 
 \part{Algorithmes non-bloquants}
-
-
+ 
+ 
 \section{Algorithmes de pile}
-
+ 
 \subsection{La pile lock-free}
 \input{algorithms/stack/lockfree/spec}
 \input{algorithms/stack/lockfree/treiber}
 \input{algorithms/stack/lockfree/proof}
-
+ 
 \subsection{La pile wait-free}
 \input{algorithms/stack/waitfree/algo}
 \input{algorithms/stack/waitfree/proof}
 \input{algorithms/stack/waitfree/linearizability}
 \input{algorithms/stack/waitfree/exercise}
-
+ 
 \subsection{Le problème ABA}
 \input{algorithms/queue/lockfree/cpp}
 \input{algorithms/queue/aba/problem}
 \input{algorithms/queue/aba/solution}
-
+ 
 \section{Algorithmes de file}
-
+ 
 \subsection{La file de Michael et Scott}
 \input{algorithms/queue/lockfree/ms}
 \input{algorithms/queue/lockfree/linkedlist}
@@ -121,28 +121,28 @@
 \input{algorithms/queue/lockfree/fieldupdator}
 \input{algorithms/queue/lockfree/enqueue}
 \input{algorithms/queue/lockfree/dequeue}
-
+ 
 \section{Algorithmes de compteur}
-
+ 
 \subsection{Un compteur wait-free}
 \input{algorithms/counter/sharding/spec}
 \input{algorithms/counter/sharding/sharding}
 \input{algorithms/counter/sharding/proof}
 \input{algorithms/counter/sharding/falsesharing}
 \input{algorithms/counter/sharding/longadder}
-
+ 
 \subsection{L'objet snapshot wait-free}
 \input{algorithms/counter/snapshot/snapshot}
 \input{algorithms/counter/snapshot/doublecollect}
 \input{algorithms/counter/snapshot/proof}
 \input{algorithms/counter/snapshot/waitfree}
-
-
+ 
+ 
 \part{Calculabilité non-bloquante}
-
-
+ 
+ 
 \section{Impossibilité du consensus}
-
+ 
 \subsection{Le problème du consensus}
 \input{computability/flp/consensus/problem}
 \input{computability/flp/consensus/examples}
@@ -150,7 +150,7 @@
 \input{computability/flp/consensus/techniques}
 \input{computability/flp/consensus/consensus}
 \input{computability/flp/consensus/reduction}
-
+ 
 \subsection{Démonstration de l'impossibilité}
 \input{computability/flp/proof/graph}
 \input{computability/flp/proof/valency}
@@ -158,9 +158,9 @@
 \input{computability/flp/proof/lemmacritical}
 \input{computability/flp/proof/lemmanoncritical}
 \input{computability/flp/proof/summary}
-
+ 
 \section{La hiérarchie de Herlihy}
-
+ 
 \subsection{Le numéro de consensus}
 \input{computability/hierarchy/consensusnumber/problem}
 \input{computability/hierarchy/consensusnumber/reduction}
