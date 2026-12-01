@@ -3,32 +3,34 @@
 
 \begingroup
 
+\begin{saveListing}{queue}
+  public class Queue<T> {
+
+    private class Node {
+      (*\Alert{final}*) T value;
+      (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) next;
+      Node(T val) {
+        value = val;
+        next = new AtomicReference(null);
+      }
+    }
+    
+    private (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) first;
+    private (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) last;
+    
+    public Queue() {
+      Node start = new Node(null);
+      first = new AtomicReference<Node>(start);
+      last = new AtomicReference<Node>(start);
+    }
+
+    ...
+  }
+\end{saveListing}
+
 \begin{frame}[fragile]{Organisation des données}
 
-  \begin{lstlisting}[gobble=4]
-    public class Queue<T> {
-
-      private class Node {
-        (*\Alert{final}*) T value;
-        (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) next;
-        Node(T val) {
-          value = val;
-          next = new AtomicReference(null);
-        }
-      }
-      
-      private (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) first;
-      private (*\Alert{final}*) (*\Example{AtomicReference<Node>}*) last;
-      
-      public Queue() {
-        Node start = new Node(null);
-        first = new AtomicReference<Node>(start);
-        last = new AtomicReference<Node>(start);
-      }
-
-      ...
-    }
-  \end{lstlisting}
+  \on[text]{\useListing{queue}}
 
   \onBlock[right=45mm, y=20mm]{Conseils}{
     \begin{enumerate}\setcounter{enumi}{2}

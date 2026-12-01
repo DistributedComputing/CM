@@ -3,32 +3,33 @@
 
 \begingroup
 
-\begin{frame}[fragile]{Le problème ABA}
+\begin{saveListing}{stack}
+  void push(T* value) {
+    Node* node = new Node(value, head.load());
+    while (!head.compare_exchange_weak(node->next, node));
+  }
 
-  \vspace{-20mm}
-  \begin{lstlisting}[language=c++]
-    void push(T* value) {
-      Node* node = new Node(value, head.load());
-      while (!head.compare_exchange_weak(node->next, node));
-    }
-
-    T* pop() {
-      for(;;) {
-        Node* old = head.load();
-        if(!old) return nullptr;
-        if(head.compare_exchange_weak(old, old->next)) {
-          T* value = old->value;
-          delete old;
-          return value;
-        }
+  T* pop() {
+    for(;;) {
+      Node* old = head.load();
+      if(!old) return nullptr;
+      if(head.compare_exchange_weak(old, old->next)) {
+        T* value = old->value;
+        delete old;
+        return value;
       }
     }
-  \end{lstlisting}
+  }
+\end{saveListing}
+
+\begin{frame}[fragile]{Le problème ABA}
+
+  \on[text, top=-5mm]{\useListing[language=c++]{stack}}
   
   \on<2->[y=-17mm]{
     \begin{tikzpicture}[x=16mm, y=7mm]\tiny
-      \draw[process] (0.2, 2) node[left]{$p_1$} to (7, 2);
-      \draw[process] (0.2, 1) node[left]{$p_2$} to (7, 1);
+      \draw[process] (0.2, 2) node[left]{$p_1$} to[horizontal] (7,0);
+      \draw[process] (0.2, 1) node[left]{$p_2$} to[horizontal] (7,0);
  
       \node[alert, operation]                  (a) at (1,2)   {$head.load$};
       \node[alert, operation]                  (b) at (2,2)   {$old$->$next$};
@@ -62,12 +63,12 @@
       \node[below, outer sep=2pt] at (7.north) {\lstinline{value}};
       \node[below, outer sep=2pt] at (8.north) {\lstinline{next}};
       
-      \path<-2,5> [message] (2.center) edge (3);
-      \path<3,6>  [message] (2.center) edge (5);
-      \path<4>    [message] (2.center) edge (7);
-      \path<-2>   [message] (4.center) edge (5);
-      \path<-3>   [message] (6.center) edge (7);
-      \path<5>    [message] (4.center) edge (7);
+      \onlyb<-2,5> {\path[message] (2.center) edge (3);} 
+      \only<3,6>   {\path[message] (2.center) edge (5);} 
+      \onlyb<4>    {\path[message] (2.center) edge (7);} 
+      \onlyb<-2>   {\path[message] (4.center) edge (5);} 
+      \onlyb<-3>   {\path[message] (6.center) edge (7);} 
+      \onlyb<5>    {\path[message] (4.center) edge (7);} 
       
       \uncover<2->{
         \draw[alertColor, -latex, thick, shorten <=1mm] (3.north) +(0,2.5mm) node[above] {\lstinline{old}} -- +(0,0);

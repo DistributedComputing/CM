@@ -6,25 +6,21 @@
 \begin{frame}[fragile]{Non déterminisme des sorties du programme}
 
   \begin{block}{Une exécution possible}
-    \scalebox{.7}{
-      \begin{tikzpicture}
-        \draw[alertColor,   -latex] (0,2) node[left]{$t1$}   +(3.4,0) -- (8.5,2);
-        \draw[structure,    -latex] (0,1) node[left]{$main$}          -- (13.4,1);
-        \draw[exampleColor, -latex] (0,0) node[left]{$t2$}   +(3,0) -- (8,0);
-        \draw[->] (0,-.5) node[left]{temps réel}   -- (13.4,-.5);
+    \begin{tikzpicture}[x=13mm, y=7mm]\footnotesize
+      \draw[alert,     process] (1.0, 3) node (t1) [left]{$t1$}   to[horizontal] (4.5,0);
+      \draw[structure, process] (0.0, 2) node (tm) [left]{$main$} to[horizontal] (7.5,0);
+      \draw[example,   process] (2.0, 1) node (t2) [left]{$t2$}   to[horizontal] (5.0,0);
+      \draw[process]            (0.0,.5) node (tr) [left]{temps}  to[horizontal] (7.5,0);
 
-        \draw[structure   , fill=structure!20, rounded corners]    (1.5 ,1)  +(-.8,-0.3) rectangle +(.8,0.3) +(0,0) node{$t1.start()$};
-        \draw[structure   , fill=structure!20, rounded corners]    (3.2 ,1)  +(-.8,-0.3) rectangle +(.8,0.3) +(0,0) node{$t2.start()$};
-        \draw[structure   , fill=structure!20, rounded corners]    (6.6 ,1)  +(-2.5,-0.3) rectangle +(2.5,0.3) +(0,0) node{$t1.join()$};
-        \draw[structure   , fill=structure!20, rounded corners]    (10  ,1)  +(-.8,-0.3) rectangle +(.8,0.3) +(0,0) node{$t2.join()$};
-        \draw[structure   , fill=structure!20, rounded corners]    (11.9,1)  +(-1,-0.3) rectangle +(1,0.3) +(0,0) node{$print(!)$};
-
-        \draw[alertColor  , fill=alertColor!20, rounded corners]   (4.9 ,2)  +(-1,-0.3) rectangle +(1,0.3) +(0,0) node{$print(hello)$};
-        \draw[alertColor  , fill=alertColor!20, rounded corners]   (7.0 ,2)  +(-1,-0.3) rectangle +(1,0.3) +(0,0) node{$print(world)$};
-        \draw[exampleColor, fill=exampleColor!20, rounded corners] (5.5 ,0)  +(-2,-0.3) rectangle +(2,0.3) +(0,0) node{$print(multithreaded)$};
-
-      \end{tikzpicture}
-    }
+      \node[structure, operation]                  (m1) at (1.0,0|-tm) {$t1.start()$};
+      \node[structure, operation]                  (m1) at (2.0,0|-tm) {$t2.start()$};
+      \node[structure, operation, text width=30mm] (m1) at (3.8,0|-tm) {$t1.join()$};
+      \node[structure, operation]                  (m1) at (5.5,0|-tm) {$t2.join()$};
+      \node[structure, operation]                  (m1) at (6.5,0|-tm) {$print(!)$};
+      \node[alert    , operation, text width=20mm] (11) at (2.0,0|-t1) {$print(hello)$};
+      \node[alert    , operation]                  (11) at (3.5,0|-t1) {$print(world)$};
+      \node[example  , operation, text width=30mm] (21) at (3.5,0|-t2) {$print(multithreaded)$};
+    \end{tikzpicture}
   \end{block}
 
   \begin{block}{Asynchronisme}

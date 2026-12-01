@@ -3,15 +3,22 @@
 
 \begingroup
 
+\newcommand\config[4]{\tiny\configurationArray{
+    \configurationProcess[structure]{T_0}{#1}
+    \configurationProcess[alert]{T_1}{#2}
+    \configurationData{x}{#3}
+    \configurationData{y}{#4}
+}}
+
 \begin{frame}[fragile]{Lemme 2 : $A$ ne possède pas de configuration critique}
 
   \onExampleBlock[top=-3mm]{Démonstration}{
     \begin{itemize}
     \item Supposons (absurde), que $A$ possède une configuration critique $C$.
-    \item Quelles sont les prochains pas de $T_0$ et $T_1$ ?
+    \item Quels sont les prochains pas de $T_0$ et $T_1$ ?
       \begin{enumerate}
       \item<2-> Des opérations sur des variables différentes ? {\color{exampleColor}Impossible !}
-      \item<3-> Des lectures sur la même variables ? {\color{exampleColor}Impossible !}
+      \item<3-> Des lectures sur la même variable ? {\color{exampleColor}Impossible !}
       \item<4-> Une lecture et une écriture ? \only<5->{\color{exampleColor}Impossible !}
       \item<6-> Deux écritures ? {\color{exampleColor}Impossible !}
       \end{enumerate}
@@ -19,135 +26,80 @@
     \end{itemize}
   }
 
-  \on[y=-20mm]{
-    \begin{tikzpicture}
-      \draw[white] (3.5,3.4) rectangle (15,7.1);
-      \draw[-latex, rounded corners, structure, thick ] (9  ,6.15) -- (9  ,5.45) -- (8,5.45);
-      \draw[-latex, rounded corners, alertColor, thick] (9.5,6.15) -- (9.5,5.45) -- (10.5,5.45);
-      \draw<2-3>  [-latex, rounded corners, alertColor] (7.5,4.85) -- (7.5,4.15) -- (8.5,4.15);
-      \draw<2-3,6>[-latex, rounded corners, structure]  (11  ,4.85) -- (11  ,4.15) -- (10,4.15);
-      \draw<4->   [-latex, rounded corners, structure]  (7  ,4.85) -- (7  ,4.15) -- (6,4.15);
-      \draw<4-5>  [-latex, rounded corners, alertColor] (11.5,4.85) -- (11.5,4.15) -- (12.5,4.15);
-      \draw<5>    [-latex, rounded corners, structure]  (6,3.85) -- (8.5,3.85);
-      \draw<6>    [-latex, rounded corners, alertColor] (6,3.85) -- (8.5,3.85);
-      \draw<5>    [-latex, rounded corners, structure]  (12.5,3.85) -- (10,3.85);
+  \on<1>[y=-20mm]{
+    \begin{tikzpicture}[automaton, x=20mm, y=13mm]
+      \state[example  , configuration] (C1) at (3,2) {\config{?}                      {?}                          {?}{?}};
+      \state[structure, configuration] (C2) at (2,1) {\config{...}                    {?}                          {?}{?}};
+      \state[alert    , configuration] (C3) at (4,1) {\config{?}                      {...}                        {?}{?}};
+      \state[structure, configuration] (C4) at (2,0) {\config{decide(\bullet)}        {decide(\structure{\bullet})}{?}{?}};
+      \state[alert    , configuration] (C5) at (4,0) {\config{decide(\alert{\bullet})}{decide(\bullet)}            {?}{?}};
 
-      \draw<1>[fill=exampleColor!20, thick, rounded corners] (9,6.5)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.2)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny ?}
-      +(0,0)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny ?};
-      \draw<2>[fill=exampleColor!20, thick, rounded corners] (9,6.5)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.4)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.set(\bullet)$}
-      +(0,.2)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$y.set(\bullet)$}
-      +(0,0)     node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$?$}
-      +(0,-.2)   node[left]{\tiny$y$} node {\tiny=} node[right]{\tiny$?$};
-      \draw<3>[fill=exampleColor!20, thick, rounded corners] (9,6.5)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.get()$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.get()$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<4-5>[fill=exampleColor!20, thick, rounded corners] (9,6.5)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)     node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.get()$}
-      +(0,.1)     node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.set(\bullet)$}
-      +(0,-.1)    node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<6>[fill=exampleColor!20, thick, rounded corners] (9,6.5)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)     node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.set(\bullet)$}
-      +(0,.1)     node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.set(\bullet)$}
-      +(0,-.1)    node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$?$};
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C1.south) to[vertical] (C2) to (C2);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C1.south) to[vertical] (C3) to (C3);
+      \path[-latex]                             (C2)                    edge         (C4);
+      \path[-latex]                             (C3)                    edge         (C5);
+    \end{tikzpicture}
+  }
 
-      \draw<1>[fill=structure!20, ultra thin, rounded corners] (7,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.2)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$...$}
-      +(0,.0)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny ?};
-      \draw<2>[fill=structure!20, ultra thin, rounded corners] (7,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.4)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$...$}
-      +(0,.2)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$y.set(\bullet)$}
-      +(0,0)     node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$\structure{\bullet}$}
-      +(0,-.2)   node[left]{\tiny$y$} node {\tiny=} node[right]{\tiny$?$};
-      \draw<3>[fill=structure!20, ultra thin, rounded corners] (7,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$f({\color{exampleColor}{\bullet}})$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.get()$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<4-5>[fill=structure!20, ultra thin, rounded corners] (7,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$f({\color{exampleColor}{\bullet}})$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.set(\bullet)$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<6>[fill=structure!20, ultra thin, rounded corners] (7,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$...$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.set(\bullet)$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, structure]{\tiny$\bullet$};
+  \ob<2>[y=-20mm]{
+    \begin{tikzpicture}[automaton, x=20mm, y=13mm]
+      \state[example  , configuration] (C1) at (3,2) {\config{x.set(\bullet)}{y.set(\bullet)}{\example{\bullet}}  {\example{\bullet}}};
+      \state[structure, configuration] (C2) at (2,1) {\config{...}           {y.set(\bullet)}{\structure{\bullet}}{\example{\bullet}}};
+      \state[alert    , configuration] (C3) at (4,1) {\config{x.set(\bullet)}{...}           {\example{\bullet}}  {\alert{\bullet}}};
+      \state[configuration]            (C4) at (3,0) {\config{...}           {...}           {\structure{\bullet}}{\alert{\bullet}}};
 
-      \draw<1>[fill=alertColor!20, ultra thin, rounded corners] (11,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.2)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny ?}
-      +(0,.0)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$};
-      \draw<2>[fill=alertColor!20, ultra thin, rounded corners] (11,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.4)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.set(\bullet)$}
-      +(0,.2)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,0)     node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$?$}
-      +(0,-.2)   node[left]{\tiny$y$} node {\tiny=} node[right]{\tiny$\alert{\bullet}$};
-      \draw<3>[fill=alertColor!20, ultra thin, rounded corners] (11,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.get()$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$g({\color{exampleColor}{\bullet}})$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<4-5>[fill=alertColor!20, ultra thin, rounded corners] (11,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.get()$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
-      \draw<6>[fill=alertColor!20, ultra thin, rounded corners] (11,5.2)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$x.set(\bullet)$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C1.south) to[vertical] (C2) to (C2);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C1.south) to[vertical] (C3) to (C3);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C2.south) to[vertical] (C4) to (C4);
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C3.south) to[vertical] (C4) to (C4);
+    \end{tikzpicture}
+  }
 
-      \draw<4-5>[fill=structure!20, ultra thin, rounded corners] (5,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$f({\color{exampleColor}{\bullet}})$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
-      \draw<6>[fill=structure!20, ultra thin, rounded corners] (5,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left]  {\tiny$T_0$} node  {\tiny:} node[right]  {\tiny\textsc{crashed}}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$x.set(\bullet)$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$\structure{\bullet}$};
+  \ob<3>[y=-20mm]{
+    \begin{tikzpicture}[automaton, x=20mm, y=13mm]
+      \state[example  , configuration] (C1) at (3,2) {\config{x.get()}             {x.get()}             {\example{\bullet}}{\example{\bullet}}};
+      \state[structure, configuration] (C2) at (2,1) {\config{f(\example{\bullet})}{x.get()}             {\example{\bullet}}{\example{\bullet}}};
+      \state[alert    , configuration] (C3) at (4,1) {\config{x.get()}             {g(\example{\bullet})}{\example{\bullet}}{\example{\bullet}}};
+      \state[configuration]            (C4) at (3,0) {\config{f(\example{\bullet})}{g(\example{\bullet})}{\example{\bullet}}{\example{\bullet}}};
 
-      \draw<2>[fill=black!20, rounded corners] (9,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.4)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$...$}
-      +(0,.2)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,0)     node[left]{\tiny$x$} node {\tiny=} node[right]{\tiny$\structure{\bullet}$}
-      +(0,-.2)   node[left]{\tiny$y$} node {\tiny=} node[right]{\tiny$\alert{\bullet}$};
-      \draw<3>[fill=black!20, rounded corners] (9,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$f({\color{exampleColor}{\bullet}})$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$g({\color{exampleColor}{\bullet}})$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, exampleColor]{\tiny$\bullet$};
-      \draw<5>[fill=black!20, rounded corners] (9,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left]  {\tiny$T_0$} node  {\tiny:} node[right]  {\tiny\textsc{crashed}}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
-      \draw<6>[fill=black!20, rounded corners] (9,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left]  {\tiny$T_0$} node  {\tiny:} node[right]  {\tiny\textsc{crashed}}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C1.south) to[vertical] (C2) to (C2);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C1.south) to[vertical] (C3) to (C3);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C2.south) to[vertical] (C4) to (C4);
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C3.south) to[vertical] (C4) to (C4);
+    \end{tikzpicture}
+  }
+  
+  \ob<4,5>[y=-20mm]{
+    \begin{tikzpicture}[automaton, x=20mm, y=13mm]
+      \state   [example  , configuration] (C1) at (3,2) {\config{x.get()}             {x.set(\bullet)}{\example{\bullet}}{\example{\bullet}}};
+      \state   [structure, configuration] (C2) at (2,1) {\config{f(\example{\bullet})}{x.set(\bullet)}{\example{\bullet}}{\example{\bullet}}};
+      \state   [alert    , configuration] (C3) at (4,1) {\config{x.get()}             {...}           {\alert{\bullet}}  {\example{\bullet}}};
+      \state   [structure, configuration] (C4) at (1,0) {\config{f(\example{\bullet})}{...}           {\alert{\bullet}}  {\example{\bullet}}};
+      \state   [alert    , configuration] (C5) at (5,0) {\config{f(\alert{\bullet})}  {...}           {\alert{\bullet}}  {\example{\bullet}}};
+      \state<5>[configuration]            (C6) at (3,0) {\config{\textsc{crashed}}    {...}           {\alert{\bullet}}  {\example{\bullet}}};
 
-      \draw<4-5>[fill=alertColor!20, ultra thin, rounded corners] (13,3.9)
-      +(-.5,-.35) rectangle +(1,.55)
-      +(0,.3)    node[left, structure]  {\tiny$T_0$} node[structure]  {\tiny:} node[right, structure]  {\tiny$f(\alert{\bullet})$}
-      +(0,.1)    node[left, alertColor] {\tiny$T_1$} node[alertColor] {\tiny:} node[right, alertColor] {\tiny$...$}
-      +(0,-.1)   node[left]{\tiny$x$} node {\tiny=} node[right, alertColor]{\tiny$\bullet$};
+      \path   [structure, rounded corners, -latex] ([xshift=-2mm]C1.south) to[vertical]   (C2) to (C2);
+      \path   [alert,     rounded corners, -latex] ([xshift= 2mm]C1.south) to[vertical]   (C3) to (C3);
+      \path   [structure, rounded corners, -latex] (C2.west)               to[horizontal] (C4) to (C4);
+      \path   [alert,     rounded corners, -latex] (C3.east)               to[horizontal] (C5) to (C5);
+      \path<5>[structure, rounded corners, -latex] (C4)                    to             (C6);
+      \path<5>[alert,     rounded corners, -latex] (C5)                    to             (C6);
+    \end{tikzpicture}
+  }
+  
+  \ob<6>[y=-20mm]{
+    \begin{tikzpicture}[automaton, x=20mm, y=13mm]
+      \state[example  , configuration] (C1) at (3,2) {\config{x.set(\bullet)}  {x.set(\bullet)}{\example{\bullet}}  {\example{\bullet}}};
+      \state[structure, configuration] (C2) at (2,1) {\config{...}             {x.set(\bullet)}{\structure{\bullet}}{\example{\bullet}}};
+      \state[alert    , configuration] (C3) at (4,1) {\config{x.set(\bullet)}  {...}           {\alert{\bullet}}    {\example{\bullet}}};
+      \state[structure, configuration] (C4) at (2,0) {\config{...}             {...}           {\alert{\bullet}}    {\example{\bullet}}};
+      \state[configuration]            (C5) at (4,0) {\config{\textsc{crashed}}{...}           {\alert{\bullet}}    {\example{\bullet}}};
+
+      \path[structure, rounded corners, -latex] ([xshift=-2mm]C1.south) to[vertical]   (C2) to (C2);
+      \path[alert,     rounded corners, -latex] ([xshift= 2mm]C1.south) to[vertical]   (C3) to (C3);
+      \path[alert,     rounded corners, -latex] (C2) to (C4);
+      \path[structure, rounded corners, -latex] (C3) to (C5);
+      \path[structure, rounded corners, -latex] (C4) to (C5);
       
     \end{tikzpicture}
   }

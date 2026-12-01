@@ -3,33 +3,37 @@
 
 \begingroup
 
+\begin{saveListing}{specification}
+  T old = get();
+  set(val);
+  return old;
+\end{saveListing}
+
+\begin{saveListing}{spinlock}
+  class SpinLock {
+    private AtomicBoolean taken = new AtomicBoolean(false);
+    
+    public void lock() {
+      while(taken.getAndSet(true));
+    }
+    
+    public void unlock() {
+      taken.set(false);
+    }
+  }
+\end{saveListing}
+
 \begin{frame}[fragile]{L'instruction test\_and\_set}
 
-  \begin{block}{Spécification}
-    \begin{lstlisting}[gobble=6]
-      T old = get();
-      set(val);
-      return old;
-    \end{lstlisting}
-  \end{block}
+  \onBlock[top=-2mm]{Spécification}{
+    \useListing{specification}
+  }
 
-  \begin{exampleblock}{Exemple : le spin lock}
-    \begin{lstlisting}[gobble=6]
-      class SpinLock {
-        private AtomicBoolean taken = new AtomicBoolean(false);
-        
-        public void lock() {
-          while(taken.getAndSet(true));
-        }
-        
-        public void unlock() {
-          taken.set(false);
-        }
-      }
-    \end{lstlisting}
-  \end{exampleblock}
+  \onExampleBlock[y=10mm, anchor=north]{Exemple : le spin lock}{
+    \useListing{spinlock}
+  }
 
-  \on[top=5mm, right=.5\textwidth]{
+  \on[top=3mm, right=.5\textwidth]{
     \begin{description}[Java :]
     \item [Java :] \lstinline{T getAndSet(T val)}
     \item [C++ :] \lstinline{T exchange(T val)}

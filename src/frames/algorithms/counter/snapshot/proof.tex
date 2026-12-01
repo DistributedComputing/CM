@@ -5,7 +5,7 @@
 
 \begin{frame}[fragile]{Preuve de linéarisabilité}
 
-  \begin{block}{Points de linéarisation}
+  \onBlock[top=-2mm]{Points de linéarisation}{
     \begin{description}
     \item[increment() :] \lstinline{values.set()}  
     \item[get() :] Soit $x$ la valeur retournée 
@@ -15,61 +15,55 @@
       \item Entre les deux derniers \lstinline{collect}, $\sum \text{\lstinline{values}} = x$
       \end{itemize}
     \end{description}
-  \end{block}
+  }
 
-  \begin{exampleblock}{Exemple : les \lstinline{collect} lisent $[0,0]$, $[2,0]$ et $[2,0]$ }
-    \begin{center}
-      \scalebox{.75}{
-        \begin{tikzpicture}
-          \draw[exampleColor, fill=exampleColor!20, rounded corners] (0.6 , 0.6) rectangle (5.4,1.4) ;
-          \draw[exampleColor, fill=exampleColor!20, rounded corners] (7.8 , 0.6) rectangle (11.4,1.4) ;
-          \draw[structure, fill=structure!20, rounded corners] (1.7 ,-0.5) rectangle (12.7,0.5) ;
+  \onExampleBlock[y=-4mm]{Exemple : les \lstinline{collect} lisent $[0,0]$, $[2,0]$ et $[2,0]$}{}
 
-          \draw[structure, fill=structure!30, rounded corners] (1.8 ,-0.4) rectangle (4.2,0.4) ;
-          \draw[structure, fill=structure!30, rounded corners] (5.4 ,-0.4) rectangle (7.8,0.4) ;
-          \draw[structure, fill=structure!30, rounded corners] (9.0 ,-0.4) rectangle (12.6,0.4) ;
+  \on<1>[scale=.9, bottom]{
+    \begin{tikzpicture}[anchor=mid, y=4mm, x=10mm]
+      \footnotesize
+      \draw[structure, process] (0,7)  node[left] (C)  {$\lsttext{counter}$}   node[replica]{$0$} to[horizontal] (11,0);
+      \draw[           process] (0,5)  node[left] (T0) {$T_0$}                                    to[horizontal] (11,0);
+      \draw[           process] (0,3)  node[left] (T1) {$T_1$}                                    to[horizontal] (11,0);
+      \draw[alert,     process] (0,1)  node[left] (V0) {$\lsttext{values[0]}$} node[replica]{$0$} to[horizontal] (11,0);
+      \draw[alert,     process] (0,0)  node[left] (V1) {$\lsttext{values[1]}$} node[replica]{$0$} to[horizontal] (11,0);
 
-          \draw[structure, -latex] (0,2) node[left]{$counter$} +(.2,.15) node{\footnotesize$0$} +(0,0) -- (13.2,2);
+      \node[alert, operation] (o01) at (01,0|-T0) {$\lsttext{get()}$};
+      \node[alert, operation] (o02) at (04,0|-T0) {$\lsttext{set(2)}$};
+      \node[alert, operation] (o03) at (07,0|-T0) {$\lsttext{get()}$};
+      \node[alert, operation] (o04) at (09,0|-T0) {$\lsttext{set(5)}$};
+      \node[alert, operation] (o11) at (02,0|-T1) {$\lsttext{get()}$};
+      \node[alert, operation] (o12) at (03,0|-T1) {$\lsttext{get()}$};
+      \node[alert, operation] (o13) at (05,0|-T1) {$\lsttext{get()}$};
+      \node[alert, operation] (o14) at (06,0|-T1) {$\lsttext{get()}$};
+      \node[alert, operation] (o15) at (08,0|-T1) {$\lsttext{get()}$};
+      \node[alert, operation] (o16) at (10,0|-T1) {$\lsttext{get()}$};
 
-          \draw[-latex] (0,1) node[left]{$T_0$} -- (13.2,1);
-          \draw[-latex] (0,0) node[left]{$T_1$} -- (13.2,0);
+      \draw[lin point, alert] (o01.south) to[vertical] (V0) node[replica]{$0$}; 
+      \draw[lin point, alert] (o02.south) to[vertical] (V0) node[replica]{$2$}; 
+      \draw[lin point, alert] (o03.south) to[vertical] (V0) node[replica]{$2$}; 
+      \draw[lin point, alert] (o04.south) to[vertical] (V0) node[replica]{$5$}; 
+      \draw[lin point, alert] (o11.south) to[vertical] (V0) node[replica]{$0$}; 
+      \draw[lin point, alert] (o12.south) to[vertical] (V1) node[replica]{$0$}; 
+      \draw[lin point, alert] (o13.south) to[vertical] (V0) node[replica]{$2$}; 
+      \draw[lin point, alert] (o14.south) to[vertical] (V1) node[replica]{$0$}; 
+      \draw[lin point, alert] (o15.south) to[vertical] (V0) node[replica]{$2$}; 
+      \draw[lin point, alert] (o16.south) to[vertical] (V1) node[replica]{$0$}; 
+      
+      \begin{scope}[background]
+        \node[example,   operation, fit=(o01)(o02), inner sep=2pt] (a2) {};
+        \node[example,   operation, fit=(o03)(o04), inner sep=2pt] (a3) {};
+        \node[structure, operation, fit=(o11)(o16), inner sep=4pt] (g2) {};
+        \node[fade,      operation, fit=(o11)(o12), inner sep=2pt] (c1) {};
+        \node[fade,      operation, fit=(o13)(o14), inner sep=2pt] (c2) {};
+        \node[fade,      operation, fit=(o15)(o16), inner sep=2pt] (c3) {};
+      \end{scope}
 
-          \draw[alertColor, -latex] (0,-1   ) node[left]{\scriptsize $values[0]$} +(.15,.12) node{\scriptsize $0$} +(0,0) -- (13.2,-1   );
-          \draw[alertColor, -latex] (0,-1.25) node[left]{\scriptsize $values[1]$} +(.15,.12) node{\scriptsize $0$} +(0,0) -- (13.2,-1.25);
-
-
-          \draw[exampleColor, thick, densely dotted] (4.8 ,1) -- (4.8 ,2) node{$\bullet$}
-          ++(0,.15) node[left]{\footnotesize$add(2)$} node[right]{\footnotesize$2$}; 
-          \draw[exampleColor, thick, densely dotted] (10.8,1) -- (10.8,2) node{$\bullet$}
-          ++(0,.15) node[left]{\footnotesize$add(3)$} node[right]{\footnotesize$5$}; 
-          \draw[structure, thick, densely dotted] (7.5 ,0.5) node{$\bullet$} -- (7.5 ,2) node{$\bullet$}
-          ++(0,.15) node[left]{\footnotesize$get()$} node[right]{\footnotesize$2$}; 
-          
-          \draw[alertColor, thick, densely dotted] (1.2 ,1) -- (1.2 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $0$}; 
-          \draw[alertColor, thick, densely dotted] (2.4 ,0) -- (2.4 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $0$}; 
-          \draw[alertColor, thick, densely dotted] (3.6 ,0) -- (3.6 ,-1.25) node{$\bullet$} +(.15,.12) node{\scriptsize $0$}; 
-          \draw[alertColor, thick, densely dotted] (4.8 ,1) -- (4.8 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $2$}; 
-          \draw[alertColor, thick, densely dotted] (6.0 ,0) -- (6.0 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $2$}; 
-          \draw[alertColor, thick, densely dotted] (7.2 ,0) -- (7.2 ,-1.25) node{$\bullet$} +(.15,.12) node{\scriptsize $0$}; 
-          \draw[alertColor, thick, densely dotted] (8.4 ,1) -- (8.4 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $2$}; 
-          \draw[alertColor, thick, densely dotted] (9.6 ,0) -- (9.6 ,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $2$}; 
-          \draw[alertColor, thick, densely dotted] (10.8,1) -- (10.8,-1   ) node{$\bullet$} +(.15,.12) node{\scriptsize $5$}; 
-          \draw[alertColor, thick, densely dotted] (12.0,0) -- (12.0,-1.25) node{$\bullet$} +(.15,.12) node{\scriptsize $0$}; 
-          
-          \draw[alertColor, fill=alertColor!20, rounded corners] (1.2 ,1)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (2.4 ,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (3.6 ,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (4.8 ,1)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$set(2)$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (6.0 ,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (7.2 ,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (8.4 ,1)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (9.6 ,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (10.8,1)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$set(5)$};
-          \draw[alertColor, fill=alertColor!20, rounded corners] (12.0,0)  +(-0.5,-0.3) rectangle +(0.5,0.3) +(0,0) node{$get()$};
-        \end{tikzpicture}
-      }
-    \end{center}
-  \end{exampleblock}
+      \draw[lin point, example]   (o02|-a2.north) to[vertical] (C) node[above] {$\lsttext{add(2)}$};
+      \draw[lin point, example]   (o04|-a3.north) to[vertical] (C) node[above] {$\lsttext{add(3)}$};
+      \draw[lin point, structure] (o14|-g2.north) to[vertical] (C) node[above] {$\lsttext{get()} \returns 2$};
+    \end{tikzpicture}
+  }
 
 \end{frame}
 

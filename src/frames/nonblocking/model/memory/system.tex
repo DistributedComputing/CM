@@ -5,18 +5,16 @@
 
 \begin{frame}{Système réparti}
 
-  \vfill
-  \begin{block}{Définition -- Système réparti}
+  \onBlock[top=-3mm]{Définition -- Système réparti}{
     Un système réparti est un ensemble d'entités séquentielles
     qui doivent communiquer et coopérer pour régler un
     problème commun.
     \begin{description}
     \item[Vocabulaire] distributed (anglais) = réparti (français)
     \end{description}
-  \end{block}
+  }
 
-  \vfill
-  \begin{exampleblock}{Exemples}
+  \onExampleBlock[y=-2mm]{Exemples}{
     \begin{itemize}
     \item Entités séquentielles
       \begin{itemize}
@@ -28,11 +26,9 @@
       \item \structure{Mémoire partagée}, réseau, publications, gestes, phéromones...
       \end{itemize}
     \end{itemize}
-  \end{exampleblock}
-  \vfill  
+  }
 
-  \pause
-  \begin{alertblock}{Hypothèse simplificatrice}
+  \onAlertBlock<2>[bottom=1mm]{Hypothèse simplificatrice}{
     \begin{itemize}
     \item Un ensemble de \alert{$n$ processus} (ou threads) $p_1, ..., p_n$
       \begin{itemize}
@@ -40,8 +36,8 @@
       \item chaque processus $p_i$ connaît son identifiant $i$
       \end{itemize}
     \end{itemize}
-  \end{alertblock}
-  \vfill  
+  }
+
 \end{frame}
 
 \endgroup

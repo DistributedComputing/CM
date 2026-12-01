@@ -15,15 +15,14 @@
   \begin{exampleblock}{Exemple}
     \begin{center}
       \begin{tikzpicture}[y=7mm]
-        \draw[process, example] (0,4) node[left]{$counter$} to (8,4);
-        \draw[process]          (0,3) node[left]{$T_1$}     to (8,3);
-        \draw[process]          (0,2) node[left]{$T_2$}     to (8,2);
+        \draw[example, process] (0,2) node[left] (C)  {$Counter$} to[horizontal] (8,0);
+        \draw[process]          (0,1) node[left] (T1) {$T_1$}     to[horizontal] (8,0);
+        \draw[process]          (0,0) node[left] (T2) {$T_2$}     to[horizontal] (8,0);
 
-        \draw[example, lin point] (3,2) -- (3,4) node{$\bullet$};
-        \draw[example, lin point] (6,3) -- (6,4) node{$\bullet$};
-
-        \node[example, operation] at (3,2)   {$increment()$ };
-        \node[example, operation] at (6,3) {$get()$};
+        \node[example, operation] (i) at (3,0|-T2) {$\lsttext{increment()}$};
+        \node[example, operation] (g) at (6,0|-T1) {$\lsttext{get()} \returns 1$};
+        \draw[example, lin point] (i.north) to[vertical] (C);
+        \draw[example, lin point] (g.north) to[vertical] (C);
       \end{tikzpicture}
     \end{center}
   \end{exampleblock}

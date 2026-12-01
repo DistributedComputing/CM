@@ -17,14 +17,14 @@
       \begin{tikzpicture}[y=7mm]
         \draw[process] (0,1) node[left]{$T_1$} to (8,1);
         \draw[process] (0,0) node[left]{$T_2$} to (8,0);
-        \node[example, operation] at (3,0) {$increment()$ };
-        \node[example, operation] at (6,1) {$get()$};
+        \node[example, operation] at (3,0) {\lstinline{increment()}};
+        \node[example, operation] at (6,1) {\lstinline{get()}};
       \end{tikzpicture}
     \end{center}
 
     Un seul ordre de linéarisation possible : 
     \begin{itemize}
-    \item $increment() ;~ get()$
+    \item \lstinline{increment(); get()}
       \begin{itemize}
       \item La lecture doit retourner 1
       \end{itemize}

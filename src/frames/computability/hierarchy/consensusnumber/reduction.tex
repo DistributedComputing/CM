@@ -15,7 +15,7 @@
     public class Consensus<T> {
       
       private final AtomicReference<T> decided
-      = new AtomicReference<>(null);
+        = new AtomicReference<>(null);
       
       public T propose(T value) {
         if(value==null) throw new NullPointerException();  

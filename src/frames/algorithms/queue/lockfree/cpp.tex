@@ -3,35 +3,37 @@
 
 \begingroup
 
-\begin{frame}[fragile]{La pile de Treiber en C++}
+\begin{saveListing}{stack}
+  template <typename T>
+  class Stack {
 
-  \begin{lstlisting}[gobble=4, language=c++]
-    template <typename T>
-    class Stack {
+    private:
+    struct Node { const T* value; Node* next; };
+    atomic<Node*> head;
 
-      private:
-      struct Node { const T* value; Node* next; };
-      atomic<Node*> head;
+    public:
+    void push(T* value) {
+      Node* node = (*\Alert{new Node(value, head.load());}*)
+      while (!head.compare_exchange_weak(node->next, node));
+    }
 
-      public:
-      void push(T* value) {
-        Node* node = (*\Alert{new Node(value, head.load());}*)
-        while (!head.compare_exchange_weak(node->next, node));
-      }
-
-      T* pop() {
-        for(;;) {
-          Node* old = head.load();
-          if(!old) return nullptr;
-          if(head.compare_exchange_weak(old, old->next)) {
-            T* value = old->value;
-            (*\Alert{delete old;}*)
-            return value;
-          }
+    T* pop() {
+      for(;;) {
+        Node* old = head.load();
+        if(!old) return nullptr;
+        if(head.compare_exchange_weak(old, old->next)) {
+          T* value = old->value;
+          (*\Alert{delete old;}*)
+          return value;
         }
       }
-    };
-  \end{lstlisting}
+    }
+  };
+\end{saveListing}
+
+\begin{frame}[fragile]{La pile de Treiber en C++}
+
+  \on[text, top=-5mm]{\useListing[language=c++]{stack}}
 
   \on[bottom]{
     \alert{Cette implémentation est-elle correcte ?}

@@ -23,16 +23,16 @@
   \on[text,top]{
     \begin{algorithm}[H]
       \SVariables{}{
-        \Structure<2>{$tickets[n] \leftarrow [\infty, ..., \infty]$}\;
+        \Structureb<2>{$tickets[n] \leftarrow [\infty, ..., \infty]$}\;
       }
       \Operation{$\Lock()$}{
-        \nl \Example<6>{\Structure<3>{$tickets[i] \leftarrow 0$}}\;
-        \nl \Structure<4>{\Let $t_i$ \St $\displaystyle \left\langle t_i,i \right\rangle > \max_{j : tickets[j] < \infty} \Alert<6>{\left\langle tickets[j], j\right\rangle}$}\;
-        \nl \Alert<6>{\Structure<4>{$tickets[i] \leftarrow t_i$}}\;
-        \nl \Structure<5>{\Wait $\displaystyle \left\langle t_i,i \right\rangle = \min_j \Example<6>{\left\langle tickets[j], j \right\rangle}$}.
+        \nl \Example<6>{\Structureb<3>{$tickets[i] \leftarrow 0$}}\;
+        \nl \Structureb<4>{\Let $t_i$ \St $\displaystyle \left\langle t_i,i \right\rangle > \max_{j : tickets[j] < \infty} \Alert<6>{\left\langle tickets[j], j\right\rangle}$}\;
+        \nl \Alert<6>{\Structureb<4>{$tickets[i] \leftarrow t_i$}}\;
+        \nl \Structureb<5>{\Wait $\displaystyle \left\langle t_i,i \right\rangle = \min_j \Example<6>{\left\langle tickets[j], j \right\rangle}$}
       }
       \Operation{$\Unlock()$}{
-        \Structure<2>{$tickets[i] \leftarrow \infty$}.
+        \Structureb<2>{$tickets[i] \leftarrow \infty$}
       }
     \end{algorithm}
   }
@@ -42,14 +42,14 @@
 
     \vspace{3mm}
     \begin{tikzpicture}[y=7mm, anchor=mid]
-      \draw[->] (0,0) node[left]{$p_i$} -- (6,0) ;
-      \draw[->] (0,1) node[left]{$p_j$} -- (6,1) ;
+      \draw[process] (0,0) node (pi) [left]{$p_i$} to[horizontal] (6,0) ;
+      \draw[process] (0,1) node (pj) [left]{$p_j$} to[horizontal] (6,1) ;
 
       \footnotesize
-      \node[operation, example, fill=example!20] at (1.5,1) {1: $tickets[i] \leftarrow 0$};
-      \node[operation, alert, fill=alert!20]     at (4  ,1) {2: $tickets[j] \rightarrow {<t_j}$};
-      \node[operation, alert, fill=alert!20]     at (1.5,0) {3: $tickets[j] \leftarrow t_j$};
-      \node[operation, example, fill=example!20] at (4  ,0) {4: $tickets[i] \rightarrow \infty$};
+      \node[example, operation] at (1.5,1) {1: $tickets[i] \leftarrow 0$};
+      \node[alert,   operation] at (4  ,1) {2: $tickets[j] \returns   {<t_j}$};
+      \node[alert,   operation] at (1.5,0) {3: $tickets[j] \leftarrow t_j$};
+      \node[example, operation] at (4  ,0) {4: $tickets[i] \returns   \infty$};
     \end{tikzpicture}
   }
 

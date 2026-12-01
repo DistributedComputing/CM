@@ -3,38 +3,38 @@
 
 \begingroup
 
+\begin{saveListing}{composition}
+  public static void main(String[] args) {    
+    var x = new SequentiallyConsistentCounter(0);
+    var y = new SequentiallyConsistentCounter(0);
+    
+    new Thread(() -> {
+      (*\Structure{x.increment();}*)
+      System.out.print( (*\Structure{y.get()}*) );
+    }).start();
+    
+    new Thread(() -> {
+      (*\Structure{y.increment();}*)
+      System.out.print( (*\Structure{x.get()}*) );
+    }).start();
+  }
+\end{saveListing}
+
 \begin{frame}[fragile]{Composabilité des critères de cohérence}
 
-  \begin{lstlisting}
-    public static void main(String[] args) {    
-      var x = new SequentiallyConsistentCounter(0);
-      var y = new SequentiallyConsistentCounter(0);
-      
-      new Thread(() -> {
-        (*\Structure{x.increment();}*)
-        System.out.print( (*\Structure{y.get()}*) );
-      }).start();
-      
-      new Thread(() -> {
-        (*\Structure{y.increment();}*)
-        System.out.print( (*\Structure{x.get()}*) );
-      }).start();
-    }
-  \end{lstlisting}
+  \on[top=-2mm, text]{
+    \useListing{composition}
+  }
 
-  \begin{center}
-    \example{Quelles sont les sorties possibles ?}
-  \end{center}
-
-  \pause
-
-  \begin{block}{Composabilité}
+  \on[y=-10mm]{\example{Quelles sont les sorties possibles ?}}
+  
+  \onBlock<2>[bottom]{Composabilité}{
     \begin{itemize}
     \item Si deux objets sont cohérents, leur composition est cohérente 
     \item \alert{La cohérence séquentielle n'est pas composable !}
     \item \structure{Linéarisabilité} : version composable de la cohérence séquentielle
     \end{itemize}
-  \end{block}
+  }
 
 \end{frame}
 

@@ -28,9 +28,9 @@
 
   \on<2->[y=-28mm]{
     \begin{tikzpicture}[y=8mm]
-      \draw[process] (.5,2) node[left]{$\mathit{Client}_1$} to (9.5,2);
+      \draw[process] (.5,2) node[left]{$\mathit{Client}_1$}                         to (9.5,2);
       \draw[process] (.5,1) node[left]{$\mathit{Serveur}$} node[replica]{$\{a,b\}$} to (9.5,1) node[replica, above left]{$\{b\}$};
-      \draw[process] (.5,0) node[left]{$\mathit{Client}_2$} to (9.5,0);
+      \draw[process] (.5,0) node[left]{$\mathit{Client}_2$}                         to (9.5,0);
 
       \begin{scope}[alert]
         \node[operation] (o1) at (3,0) {$\Consulter() \rightarrow \{a, b\}$};

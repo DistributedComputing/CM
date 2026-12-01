@@ -7,25 +7,26 @@
 
   \begin{exampleblock}{Feuille de route}
     \begin{itemize}
-    \item[Thm1 :] Si on pouvait implémenter une séquence, \\ \hspace{5mm} alors on pourrait résoudre le consensus {\color{exampleColor}entre deux threads}
+    \item[Thm1 :] Si on pouvait implémenter une séquence, \\
+      \hspace{5mm} alors on pourrait résoudre le consensus {\color{exampleColor}entre deux threads}
     \end{itemize}
   \end{exampleblock}
 
-  \begin{lstlisting}
+  \begin{lstlisting}[gobble=4]
     public class Consensus<T> {
       
       private final AtomicReferenceArray<T> proposed
-      = new AtomicReferenceArray<T>(2) ;
+        = new AtomicReferenceArray<T>(2) ;
       private final Sequence sequence = new Sequence();
       
       public T propose(T value, int threadId) {
         
         proposed.set(threadId, value);
-        if(sequence.incrementAndGet() == 1)
-        return value;
-        else
-        return proposed.get(1-threadId);
-
+        if(sequence.incrementAndGet() == 1) {
+          return value;
+        } else {
+          return proposed.get(1-threadId);
+        }
       }
     }
   \end{lstlisting}

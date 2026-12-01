@@ -5,9 +5,10 @@
 
 \begin{frame}[fragile]{Impossibilté du consensus}
 
+  \vspace{-3mm}
   \begin{block}{Définitions}
     Une configuration $C$ est :
-    \begin{description}
+    \begin{description}[$v$-monovalente]
     \item[$v$-monovalente] si seule $v$ peut être décidée après ce point
     \item[monovalente] s'il existe $v$ tel que $C$ est $v$-monovalente 
     \item[bivalente] si $C$ n'est pas monovalente
@@ -17,11 +18,13 @@
 
   \pause  
 
+  \vspace{-2mm}
   \begin{alertblock}{Théorème}
     Il n'existe pas d'algorithme de consensus\\
     qui n'utilise que des lectures et écritures sur des variables partagées.
   \end{alertblock}
 
+  \vspace{-1mm}
   \begin{exampleblock}{Démonstration}
     \begin{description}
     \item[Introduction] Supposons (par l'absurde) qu'il existe un tel algorithme $A$ ;

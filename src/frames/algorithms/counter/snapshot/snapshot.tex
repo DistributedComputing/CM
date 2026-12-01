@@ -16,17 +16,15 @@
   \begin{lstlisting}
     interface Snapshot<T> {
       
-    // T values[n] = [0, ..., 0];
+      // T values[n] = [0, ..., 0];
       
-       T[] snapshot();
-    // {
-    //    return values;
-    // }
-    
-       void write(int i, T value);
-    // {
-    //    values[i] = value;
-    // }
+      T[] snapshot(); // {
+        //    return values;
+        // }
+      
+      void write(int i, T value); // {
+        //    values[i] = value;
+        // }
 
     }
   \end{lstlisting}

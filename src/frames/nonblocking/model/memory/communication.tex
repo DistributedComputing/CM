@@ -5,7 +5,7 @@
 
 \begin{frame}{Modèle de communication}
 
-  \begin{block}{Modèle à mémoire partagée}
+  \onBlock[top=-1mm]{Modèle à mémoire partagée}{
     \begin{itemize}
     \item Communication par des \structure{instructions} sur des \alert{registres partagés} 
       \begin{itemize}
@@ -20,11 +20,9 @@
     \item L'ensemble des registres est noté \alert{$\textsc{Reg}$}
     \item L'ensemble des valeurs qu'ils peuvent prendre est noté \alert{$\textsc{Val}$}
     \end{itemize}
-  \end{block}
+  }
 
-  \pause
-  
-  \begin{alertblock}{Hypothèse simplificatrice}
+  \onAlertBlock<2>[bottom=3mm]{Hypothèse simplificatrice}{
     \begin{itemize}
     \item Toutes les instructions sont \alert{atomiques}
       \begin{itemize}
@@ -32,7 +30,7 @@
       \item en pratique, utiliser \lstinline{volatile} ou \lstinline{atomic*}
       \end{itemize}
     \end{itemize}
-  \end{alertblock}
+  }
 
 \end{frame}
 

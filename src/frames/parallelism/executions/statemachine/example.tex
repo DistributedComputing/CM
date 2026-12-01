@@ -3,40 +3,31 @@
 
 \begingroup
 
-\tikzset{
-  sshape/.style={
-    text width=19mm,
-    rectangle,
-    rounded corners,
-    fill=black!10,
-  },
-}
-
-\newcommand\scontent[3]{\begin{tabular}{@{}r@{}c@{~}l@{}}
-    \tiny \texttt{main} & \tiny : & \tiny \texttt{#1} \\[-.8mm]
-    \tiny \texttt{t1}   & \tiny : & \tiny \texttt{#2} \\[-.8mm]
-    \tiny \texttt{t2}   & \tiny : & \tiny \texttt{#3}
-\end{tabular}}
+\newcommand\config[3]{\tiny\configurationArray{
+    \configurationProcess[structure]{\texttt{main}}{#1}
+    \configurationProcess[alert]{\texttt{t1}}{#2}
+    \configurationProcess[example]{\texttt{t2}}{#3}
+}}
 
 \begin{frame}{Machine à états de l'exemple}
 
   \on[y=-3mm]{
     \begin{tikzpicture}[automaton, x=30mm, y=6mm]
-      \state[sshape,initial below] (000) at (0,11) {\scontent {\structure{main()      }} {null                    } {null                       } };
-      \state[sshape]               (323) at (0,06) {\scontent {t1.join()               } {\alert{print(``hello'')}} {\textsc{terminated}        } };
-      \state[sshape]               (111) at (1,11) {\scontent {\structure{t1.start()  }} {\textsc{new}            } {\textsc{new}               } };
-      \state[sshape]               (221) at (1,09) {\scontent {\structure{t2.start()  }} {\alert{print(``hello'')}} {\textsc{new}               } };
-      \state[sshape]               (322) at (1,07) {\scontent {t1.join()               } {\alert{print(``hello'')}} {\example{print(``multi.'')}} };
-      \state[sshape]               (333) at (1,05) {\scontent {t1.join()               } {\alert{print(``world'')}} {\textsc{terminated}        } };
-      \state[sshape]               (231) at (2,08) {\scontent {\structure{t2.start()  }} {\alert{print(``world'')}} {\textsc{new}               } };
-      \state[sshape]               (332) at (2,06) {\scontent {t1.join()               } {\alert{print(``world'')}} {\example{print(``multi.'')}} };
-      \state[sshape]               (343) at (2,04) {\scontent {\structure{t1.join()   }} {\textsc{terminated}     } {\textsc{terminated}        } };
-      \state[sshape]               (443) at (2,02) {\scontent {\structure{t2.join()   }} {\textsc{terminated}     } {\textsc{terminated}        } };
-      \state[sshape]               (543) at (2,00) {\scontent {\structure{print(``!'')}} {\textsc{terminated}     } {\textsc{terminated}        } };
-      \state[sshape]               (241) at (3,07) {\scontent {\structure{t2.start()  }} {\textsc{terminated}     } {\textsc{new}               } };
-      \state[sshape]               (342) at (3,05) {\scontent {\structure{t1.join()   }} {\textsc{terminated}     } {\example{print(``multi.'')}} };
-      \state[sshape]               (442) at (3,03) {\scontent {t2.join()               } {\textsc{terminated}     } {\example{print(``multi.'')}} };
-      \state[sshape, accepting]    (643) at (3,00) {\scontent {\textsc{terminated}     } {\textsc{terminated}     } {\textsc{terminated}        } };
+      \state[configuration, text width=20mm,initial below] (000) at (0,11) {\config{\structure{main()    }}{null                }{null                   }};
+      \state[configuration, text width=20mm]               (323) at (0,06) {\config{t1.join()             }{\alert{print(hello)}}{\textsc{terminated}    }};
+      \state[configuration, text width=20mm]               (111) at (1,11) {\config{\structure{t1.start()}}{\textsc{new}        }{\textsc{new}           }};
+      \state[configuration, text width=20mm]               (221) at (1,09) {\config{\structure{t2.start()}}{\alert{print(hello)}}{\textsc{new}           }};
+      \state[configuration, text width=20mm]               (322) at (1,07) {\config{t1.join()             }{\alert{print(hello)}}{\example{print(multi.)}}};
+      \state[configuration, text width=20mm]               (333) at (1,05) {\config{t1.join()             }{\alert{print(world)}}{\textsc{terminated}    }};
+      \state[configuration, text width=20mm]               (231) at (2,08) {\config{\structure{t2.start()}}{\alert{print(world)}}{\textsc{new}           }};
+      \state[configuration, text width=20mm]               (332) at (2,06) {\config{t1.join()             }{\alert{print(world)}}{\example{print(multi.)}}};
+      \state[configuration, text width=20mm]               (343) at (2,04) {\config{\structure{t1.join() }}{\textsc{terminated} }{\textsc{terminated}    }};
+      \state[configuration, text width=20mm]               (443) at (2,02) {\config{\structure{t2.join() }}{\textsc{terminated} }{\textsc{terminated}    }};
+      \state[configuration, text width=20mm]               (543) at (2,00) {\config{\structure{print(!)  }}{\textsc{terminated} }{\textsc{terminated}    }};
+      \state[configuration, text width=20mm]               (241) at (3,07) {\config{\structure{t2.start()}}{\textsc{terminated} }{\textsc{new}           }};
+      \state[configuration, text width=20mm]               (342) at (3,05) {\config{\structure{t1.join() }}{\textsc{terminated} }{\example{print(multi.)}}};
+      \state[configuration, text width=20mm]               (442) at (3,03) {\config{t2.join()             }{\textsc{terminated} }{\example{print(multi.)}}};
+      \state[configuration, text width=20mm, accepting]    (643) at (3,00) {\config{\textsc{terminated}   }{\textsc{terminated} }{\textsc{terminated}    }};
 
       \path[structure, densely dotted] (000) edge                       (111);
       \path[structure]                 (111) edge                       (221);

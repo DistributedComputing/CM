@@ -6,21 +6,20 @@
 \begin{frame}{Exemple}
 
   \begin{center}
-    \begin{tikzpicture}
+    \begin{tikzpicture}\footnotesize
+      \draw[alertColor]   (0,1.5)    node[left]{$t1 :$};
+      \draw[structure]    (0,1)      node[left]{$main :$};
+      \draw[exampleColor] (0,0.5)    node[left]{$t2 :$};
 
-      \draw[alertColor]   (0,1.5)   node[left]{$t1 :$};
-      \draw[structure]    (0,1)   node[left]{$main :$};
-      \draw[exampleColor] (0,0.5)   node[left]{$t2 :$};
-
-      \draw[alertColor]   (3,1.5) node{\footnotesize$print(Hello)$};
-      \draw[alertColor]   (5,1.5) node{\footnotesize$print(World)$};
-      \draw[structure]    (.5,1) node{\footnotesize$main()$};
-      \draw[structure]    (2,1)   node{\footnotesize$t1.start()$};
-      \draw[structure]    (4,1) node{\footnotesize$t2.start()$};
-      \draw[structure]    (6,1)   node{\footnotesize$t1.join()$};
-      \draw[structure]    (7.5,1) node{\footnotesize$t2.join()$};
-      \draw[structure]    (9.1,1)   node{\footnotesize$print(!)$};
-      \draw[exampleColor] (5.75,0.5)   node{\footnotesize$print(Multithreaded)$};
+      \draw[alertColor]   (3,1.5)    node{$print(Hello)$};
+      \draw[alertColor]   (5,1.5)    node{$print(World)$};
+      \draw[structure]    (.5,1)     node{$main()$};
+      \draw[structure]    (2,1)      node{$t1.start()$};
+      \draw[structure]    (4,1)      node{$t2.start()$};
+      \draw[structure]    (6,1)      node{$t1.join()$};
+      \draw[structure]    (7.5,1)    node{$t2.join()$};
+      \draw[structure]    (9.1,1)    node{$print(!)$};
+      \draw[exampleColor] (5.75,0.5) node{$print(Multithreaded)$};
 
       \draw[|->] (3.8,1.5) -- (4.2,1.5);
       \draw[|->, densely dotted] (1,1) -- (1.4,1);
@@ -34,7 +33,6 @@
 
       \draw[|->, rounded corners] (4,.75) -- (4,.5) -- (4.5,.5);
       \draw[|->, rounded corners] (7,.5) -- (7.5,.5) -- (7.5,.75);
-
     \end{tikzpicture}
   \end{center}
   
@@ -48,12 +46,12 @@
   
   \begin{block}{Projection sur l'objet \lstinline{System.out}}
     \begin{center}
-      \begin{tikzpicture}
+      \begin{tikzpicture}\footnotesize
 
-        \draw[alertColor]   (3,1.5) node{\footnotesize$print(Hello)$};
-        \draw[alertColor]   (5,1.5) node{\footnotesize$print(World)$};
-        \draw[structure]    (7,1)   node{\footnotesize$print(!)$};
-        \draw[exampleColor] (4,0.5)   node{\footnotesize$print(Multithreaded)$};
+        \draw[alertColor]   (3,1.5) node{$print(Hello)$};
+        \draw[alertColor]   (5,1.5) node{$print(World)$};
+        \draw[structure]    (7,1)   node{$print(!)$};
+        \draw[exampleColor] (4,0.5) node{$print(Multithreaded)$};
 
         \draw[|->] (3.8,1.5) -- (4.2,1.5);
 

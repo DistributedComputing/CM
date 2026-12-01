@@ -3,39 +3,44 @@
 
 \begingroup
 
+\begin{saveListing}{specification}
+  if (get() == expect) {
+    set(update);
+    return true;
+  }
+  return false;
+\end{saveListing}
+
+\begin{saveListing}{counter}
+  class StarvationFreeLock {
+    private AtomicInteger ticket = new AtomicInteger(0);
+    private int next = 0;
+    
+    public void lock() {
+      int t = ticket.getAndAdd(1);
+      while(t<next);
+    }
+    
+    public void unlock() {
+      next = next+1;
+    }
+  }
+\end{saveListing}
+
 \begin{frame}[fragile]{L'instruction compare\_and\_swap}
 
-  \begin{block}{Spécification}
-    \vspace{3mm}
-    \begin{lstlisting}[gobble=6]
-      if (get() == expect) {
-        set(update);
-        return true;
-      }
-      return false;
-    \end{lstlisting}
-  \end{block}
+  \onBlock[top=-2mm]{Spécification}{
+    \useListing{specification}
+  }
 
-  \begin{exampleblock}{Exemple : compteur non-bloquant}
-    \begin{lstlisting}[gobble=6]
-      class Counter {
-        private AtomicInteger value = new AtomicInteger(0); 
-        public int getAndIncrement() {
-          for (;;) {
-            int current = value.get();
-            int next = current + 1;
-            if (value.compareAndSet(current, next))
-            return current;
-          }
-        }
-      }
-    \end{lstlisting}
-  \end{exampleblock}
-
-  \on[top=0mm, right=.7\textwidth]{
+  \onExampleBlock[y=10mm, anchor=north]{Exemple : compteur non-bloquant}{
+    \useListing{counter}
+  }
+  
+  \on[top=3mm, right=.5\textwidth]{
     \begin{description}[Java :]
-    \item [Java :] \lstinline{boolean compareAndSet(T expect, T update)}
-    \item [C++ :] \lstinline{bool compare_exchange_strong (T& expected, T val)}
+    \item [Java :] \lstinline{boolean compareAndSet}\\\lstinline{(T expect, T update)}
+    \item [C++ :] \lstinline{bool compare_exchange_strong}\\\lstinline{(T& expected, T val)}
     \end{description}
   }
 
