@@ -50,45 +50,45 @@
 \section{Modèle de calcul}
  
 \subsection{Vue générale}
-\input{nonblocking/model/overview/master}
-\input{nonblocking/model/overview/bibliography}
+\input[pdac]{courses/common/introduction/master}
+\input{courses/pdac/introduction/bibliography}
  
 \subsection{Modèle de communication}
-\input{nonblocking/model/memory/system}
-\input{nonblocking/model/memory/communication}
-\input{nonblocking/model/memory/testandset}
-\input{nonblocking/model/memory/fetchandadd}
-\input{nonblocking/model/memory/compareandswap}
+\input{foundations/shared_memory/primitives/system}
+\input{foundations/shared_memory/primitives/communication}
+\input{foundations/shared_memory/primitives/testandset}
+\input{foundations/shared_memory/primitives/fetchandadd}
+\input{foundations/shared_memory/primitives/compareandswap}
  
 \subsection{Modèle de processus}
-\input{nonblocking/model/process/asynchrony}
-\input{nonblocking/model/process/crash}
-\input{nonblocking/model/process/datastructures}
-\input{nonblocking/model/process/experiment}
-\input{nonblocking/model/process/model}
-\input{nonblocking/model/process/execution}
+\input{foundations/shared_memory/processes/asynchrony}
+\input{foundations/shared_memory/processes/crash}
+\input{foundations/shared_memory/processes/datastructures}
+\input{foundations/shared_memory/processes/experiment}
+\input{foundations/shared_memory/processes/model}
+\input{foundations/shared_memory/processes/execution}
  
 \section{Synchronisation non-bloquante}
  
 \subsection{Problématique}
-\input{nonblocking/nonblocking/problem/problem}
+\input{courses/pdac/introduction/problem_statement}
  
 \subsection{Linéarisabilité}
-\input{nonblocking/nonblocking/linearizability/sequential}
-\input{nonblocking/nonblocking/linearizability/composability}
-\input{nonblocking/nonblocking/linearizability/herlihywing}
-\input{nonblocking/nonblocking/linearizability/linearizability}
-\input{nonblocking/nonblocking/linearizability/characterization}
-\input{nonblocking/nonblocking/linearizability/example}
+\input{foundations/consistency/linearizability/sequential}
+\input{foundations/consistency/linearizability/composability}
+\input{foundations/consistency/linearizability/herlihywing}
+\input{foundations/consistency/linearizability/linearizability}
+\input{foundations/consistency/linearizability/characterization}
+\input{foundations/consistency/linearizability/example}
  
 \subsection{Vivacité non-bloquante}
-\input{nonblocking/nonblocking/liveness/localglobal}
-\input{nonblocking/nonblocking/liveness/nonblocking}
-\input{nonblocking/nonblocking/liveness/conditions}
-\input{nonblocking/nonblocking/liveness/waitfree}
-\input{nonblocking/nonblocking/liveness/lockfree}
-\input{nonblocking/nonblocking/liveness/starvationfree}
-\input{nonblocking/nonblocking/liveness/deadlockfree}
+\input{foundations/liveness/nonblocking/localglobal}
+\input{foundations/liveness/nonblocking/nonblocking}
+\input{foundations/liveness/nonblocking/conditions}
+\input{foundations/liveness/nonblocking/waitfree}
+\input{foundations/liveness/nonblocking/lockfree}
+\input{foundations/liveness/nonblocking/starvationfree}
+\input{foundations/liveness/nonblocking/deadlockfree}
  
  
 \part{Algorithmes non-bloquants}
@@ -97,45 +97,45 @@
 \section{Algorithmes de pile}
  
 \subsection{La pile lock-free}
-\input{algorithms/stack/lockfree/spec}
-\input{algorithms/stack/lockfree/treiber}
-\input{algorithms/stack/lockfree/proof}
+\input{synchronization/datastructures/lockfree_stack/specification}
+\input{synchronization/datastructures/lockfree_stack/treiber}
+\input{synchronization/datastructures/lockfree_stack/proof}
  
 \subsection{La pile wait-free}
-\input{algorithms/stack/waitfree/algo}
-\input{algorithms/stack/waitfree/proof}
-\input{algorithms/stack/waitfree/linearizability}
-\input{algorithms/stack/waitfree/exercise}
+\input{synchronization/datastructures/waitfree_stack/implementation}
+\input{synchronization/datastructures/waitfree_stack/proof}
+\input{synchronization/datastructures/waitfree_stack/linearizability}
+\input{synchronization/datastructures/waitfree_stack/exercise}
  
 \subsection{Le problème ABA}
-\input{algorithms/queue/lockfree/cpp}
-\input{algorithms/queue/aba/problem}
-\input{algorithms/queue/aba/solution}
-
+\input{synchronization/datastructures/lockfree_stack/cpp}
+\input{synchronization/datastructures/lockfree_stack/problem}
+\input{synchronization/datastructures/lockfree_stack/solution}
+ 
 \section{Algorithmes de file}
  
 \subsection{La file de Michael et Scott}
-\input{algorithms/queue/lockfree/ms}
-\input{algorithms/queue/lockfree/linkedlist}
-\input{algorithms/queue/lockfree/data}
-\input{algorithms/queue/lockfree/fieldupdator}
-\input{algorithms/queue/lockfree/enqueue}
-\input{algorithms/queue/lockfree/dequeue}
+\input{synchronization/datastructures/lockfree_queue/ms}
+\input{synchronization/datastructures/lockfree_queue/linkedlist}
+\input{synchronization/datastructures/lockfree_queue/data}
+\input{synchronization/datastructures/lockfree_queue/field_updator}
+\input{synchronization/datastructures/lockfree_queue/enqueue}
+\input{synchronization/datastructures/lockfree_queue/dequeue}
  
 \section{Algorithmes de compteur}
  
 \subsection{Un compteur wait-free}
-\input{algorithms/counter/sharding/spec}
-\input{algorithms/counter/sharding/sharding}
-\input{algorithms/counter/sharding/proof}
-\input{algorithms/counter/sharding/falsesharing}
-\input{algorithms/counter/sharding/longadder}
+\input{synchronization/datastructures/sharding_counter/specification}
+\input{synchronization/datastructures/sharding_counter/sharding}
+\input{synchronization/datastructures/sharding_counter/proof}
+\input{synchronization/datastructures/sharding_counter/false_sharing}
+\input{synchronization/datastructures/sharding_counter/longadder}
  
 \subsection{L'objet snapshot wait-free}
-\input{algorithms/counter/snapshot/snapshot}
-\input{algorithms/counter/snapshot/doublecollect}
-\input{algorithms/counter/snapshot/proof}
-\input{algorithms/counter/snapshot/waitfree}
+\input{synchronization/datastructures/snapshot/snapshot}
+\input{synchronization/datastructures/snapshot/doublecollect}
+\input{synchronization/datastructures/snapshot/proof}
+\input{synchronization/datastructures/snapshot/waitfree}
  
  
 \part{Calculabilité non-bloquante}
@@ -144,29 +144,29 @@
 \section{Impossibilité du consensus}
  
 \subsection{Le problème du consensus}
-\input{computability/flp/consensus/problem}
-\input{computability/flp/consensus/examples}
-\input{computability/flp/consensus/renaming}
-\input{computability/flp/consensus/techniques}
-\input{computability/flp/consensus/consensus}
-\input{computability/flp/consensus/reduction}
-
+\input{synchronization/computability/consensus/problem}
+\input{synchronization/computability/consensus/examples}
+\input{synchronization/computability/consensus/renaming}
+\input{synchronization/computability/consensus/techniques}
+\input{synchronization/computability/consensus/consensus}
+\input{synchronization/computability/consensus/reduction}
+ 
 \subsection{Démonstration de l'impossibilité}
-\input{computability/flp/proof/valency}
-\input{computability/flp/proof/impossibility}
-\input{computability/flp/proof/lemmacritical}
-\input{computability/flp/proof/lemmanoncritical}
-\input{computability/flp/proof/summary}
-
+\input{synchronization/computability/flp/valency}
+\input{synchronization/computability/flp/impossibility}
+\input{synchronization/computability/flp/critical}
+\input{synchronization/computability/flp/noncritical}
+\input{synchronization/computability/flp/summary}
+ 
 \section{La hiérarchie de Herlihy}
  
 \subsection{Le numéro de consensus}
-\input{computability/hierarchy/consensusnumber/problem}
-\input{computability/hierarchy/consensusnumber/reduction}
-\input{computability/hierarchy/consensusnumber/limit}
-\input{computability/hierarchy/consensusnumber/definition}
-\input{computability/hierarchy/consensusnumber/javadoc}
-\input{computability/hierarchy/consensusnumber/reasoning}
+\input{synchronization/computability/consensus_number/problem}
+\input{synchronization/computability/consensus_number/reduction}
+\input{synchronization/computability/consensus_number/limit}
+\input{synchronization/computability/consensus_number/definition}
+\input{synchronization/computability/consensus_number/javadoc}
+\input{synchronization/computability/consensus_number/reasoning}
 
 \end{document}
 

@@ -25,6 +25,7 @@
 \RequirePackage{amsmath, amssymb, amsfonts, mathtools, mathrsfs}
 
 \RequirePackage{frameconfig} 
+\RequirePackage{frameinput} 
 \RequirePackage{overlay}
 
 \RequirePackage{citations}
@@ -75,6 +76,16 @@
 \providecommand{\cmark}{\example{\text{\ding{51}}}}
 \providecommand{\xmark}{\alert{\text{\ding{55}}}}
 
+\tikzset{
+  default cell/.append style=highlighted,
+  default header/.append style={rounded corners, structure},
+  default state/.append style=highlighted,
+  default state machine transition/.append style=fg highlighted,
+  default cloud path cloud/.append style=fill highlighted,
+  default cloud path path/.append style=fg highlighted,
+  default configuration/.append style=fg highlighted,
+  default operation/.append style={highlighted},
+}
 
 \mode<all>
 \endinput

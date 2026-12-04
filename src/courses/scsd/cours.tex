@@ -46,45 +46,43 @@
 
 \section{Généralités}
 
-\subsection{Positionnement dans le master}
-\input{replication/generalities/master/master}
- 
-\subsection{Bibliographie}
-\input{replication/generalities/bibliography/bibliography}
+\subsection{Vue générale}
+\input[scsd]{courses/common/introduction/master}
+\input{courses/scsd/introduction/bibliography}
  
 \section{Réplication et machine à états}
  
 \subsection{Modèle clients/serveur}
-\input{replication/replication/statemachine/clientserver}
-\input{replication/replication/statemachine/statemachine}
+\input{communication/replication/statemachine/clientserver}
+\input{communication/replication/statemachine/statemachine}
  
 \subsection{Nécessité de la réplication}
-\input{replication/replication/replication/limits}
-\input{replication/replication/replication/replication}
-\input{replication/replication/replication/smr}
-\input{replication/replication/replication/linearizability}
-\input{replication/replication/replication/problem}
+\input{communication/replication/motivation/limits}
+\input{communication/replication/motivation/replication}
+\input{communication/replication/motivation/smr}
+\input{foundations/consistency/linearizability/recall}
+\input{communication/replication/motivation/problem}
  
 \section{Systèmes asynchrones à passage de messages}
  
 \subsection{Modèle de calcul}
-\input{replication/system/model/processes}
-\input{replication/system/model/messages}
-\input{replication/system/model/camp}
-\input{replication/system/model/example}
-\input{replication/system/impossibility/detector}
+\input{foundations/message_passing/processes/processes}
+\input{foundations/message_passing/processes/messages}
+\input{foundations/message_passing/processes/camp}
+\input{foundations/message_passing/processes/example}
+\input{foundations/message_passing/processes/detector}
  
 \subsection{Exécutions réparties}
-\input{replication/system/executions/executions}
-\input{replication/system/executions/executions_example}
-\input{replication/system/executions/example}
+\input{foundations/message_passing/executions/executions}
+\input{foundations/message_passing/executions/executions_example}
+\input{foundations/message_passing/executions/example}
  
 \subsection{Causalité et temps logique}
-\input{replication/system/happensbefore/lamport}
-\input{replication/system/happensbefore/happensbefore}
-\input{replication/system/happensbefore/clock}
-\input{replication/system/happensbefore/lamport_clock}
-\input{replication/system/happensbefore/lamport_stamp}
+\input{foundations/message_passing/causality/lamport}
+\input{foundations/message_passing/causality/happens_before}
+\input{foundations/message_passing/causality/clock}
+\input{foundations/message_passing/causality/lamport_clock}
+\input{foundations/message_passing/causality/lamport_stamp}
  
 \section{Diffusion de messages}
  
@@ -95,99 +93,84 @@
 \input{communication/broadcast/reliable/implementation}
  
 \subsection{Diffusion FIFO}
-\input{communication/order/fifo/motivation}
-\input{communication/order/fifo/definition}
-\input{communication/order/fifo/implementation}
+\input{communication/broadcast/fifo/motivation}
+\input{communication/broadcast/fifo/definition}
+\input{communication/broadcast/fifo/implementation}
  
 \subsection{Diffusion causale}
-\input{communication/order/causal/motivation}
-\input{communication/order/causal/definition}
-\input{communication/order/causal/implementation}
+\input{communication/broadcast/causal/motivation}
+\input{communication/broadcast/causal/definition}
+\input{communication/broadcast/causal/implementation}
  
 \section{Implémentation d'une mémoire partagée}
  
 \subsection{Des messages à la mémoire}
-\input{synchronization/quorum/linearizability/motivation}
-\input{synchronization/quorum/linearizability/message_patterns}
-\input{synchronization/register/mutual/bakerymem}
+\input{communication/registers/motivation/motivation}
+\input{communication/registers/motivation/message_patterns}
+\input[title={Algorithme de la Boulangerie (mémoire partagée)}, pattern]{synchronization/mutual_exclusion/bakery/algorithm}
  
 \subsection{Partitions et quorums}
-\input{synchronization/quorum/cap/cap}
-\input{synchronization/quorum/cap/proof}
-\input{synchronization/quorum/cap/quorum}
+\input{communication/registers/quorum/cap}
+\input{communication/registers/quorum/proof}
+\input{communication/registers/quorum/quorum}
  
 \subsection{Mutual Broadcast}
-\input{synchronization/register/mutual/mbroadcast}
-\input{synchronization/register/mutual/example}
-\input{synchronization/register/mutual/bakerymp}
-\input{synchronization/register/mutual/implementation}
+\input{communication/registers/mutual/mbroadcast}
+\input{communication/registers/mutual/example}
+\input{communication/registers/mutual/bakery}
+\input{communication/registers/mutual/implementation}
  
 \subsection{Le registre atomique ABD}
-\input{synchronization/register/abd/register}
+\input{communication/registers/abd/register}
  
 \section{Construction d'une machine à états répliquée}
  
 \subsection{Diffusion totalement ordonnée}
-\input{coordination/statemachine/to_broadcast/motivation}
-\input{coordination/statemachine/to_broadcast/definition}
-\input{coordination/statemachine/to_broadcast/to_smr}
-\input{coordination/statemachine/to_broadcast/reductions}
-\input{coordination/statemachine/to_broadcast/consensus}
-\input{coordination/statemachine/to_broadcast/reduction}
+\input{communication/broadcast/total_order/motivation}
+\input{communication/broadcast/total_order/definition}
+\input{communication/broadcast/total_order/to_smr}
+\input{communication/broadcast/total_order/reductions}
+\input{communication/broadcast/total_order/consensus}
+\input{communication/broadcast/total_order/reduction}
  
 \subsection{L'algorithme Paxos}
-\input{coordination/consensus/paxos/motivation}
-\input{coordination/consensus/paxos/leader}
-\input{coordination/consensus/paxos/leaderelection}
-\input{coordination/consensus/paxos/eventualleader}
-\input{coordination/consensus/paxos/single_decree}
-\input{coordination/consensus/paxos/multi_decrees}
- 
+\input{communication/consensus/paxos/motivation}
+\input{communication/consensus/paxos/leader}
+\input{communication/consensus/paxos/leader_election}
+\input{communication/consensus/paxos/eventual_leader}
+\input{communication/consensus/paxos/single_decree}
+\input{communication/consensus/paxos/multi_decrees}
+
 \end{document}
 
 \endinput
 
+\section{Problèmes de cohérence}
+ 
+\subsection{Service de messagerie instantanée}
+\input{communication/consistency/weak/alice_bob}
+\input{communication/consistency/weak/explanation}
+\input{communication/consistency/weak/rosette}
+ 
+\subsection{Eventual consistency}
+\input{communication/consistency/eventual/uqadt}
+\input{communication/consistency/eventual/ec}
+\input{communication/consistency/eventual/facebook}
+\input{communication/consistency/eventual/inconsistent}
+ 
+\subsection{Implémentation d'eventual consistency}
+\input{communication/consistency/crdt/motivation}
+\input{communication/consistency/crdt/crdt}
+\input{communication/consistency/crdt/implementation}
+\input{communication/consistency/crdt/memory}
+\input{communication/consistency/crdt/lww}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-%\section{Problèmes de cohérence}
-% 
-%\subsection{Service de messagerie instantanée}
-%\input{communication/consistency/messaging/alice_bob}
-%\input{communication/consistency/messaging/explanation}
-%\input{communication/consistency/messaging/rosette}
-% 
-%\subsection{Eventual consistency}
-%\input{communication/consistency/EC/uqadt}
-%\input{communication/consistency/EC/ec}
-%\input{communication/consistency/EC/facebook}
-%\input{communication/consistency/EC/inconsistent}
-
-%\subsection{Implémentation d'eventual consistency}
-%\input{communication/broadcast/EC/motivation}
-%\input{communication/broadcast/EC/crdt}
-%\input{communication/broadcast/EC/implementation}
-%\input{communication/broadcast/EC/memory}
-%\input{communication/broadcast/EC/lww}
-
-%\section{Implémentation du consensus}
-%\subsection{L'algorithme de Ben-Or}
-%\input{coordination/consensus/benor/hard}
-%\input{coordination/consensus/benor/filter}
-%\input{coordination/consensus/benor/aac}
-%\input{coordination/consensus/benor/safe}
-%\input{coordination/consensus/benor/benor}
-%\input{coordination/consensus/benor/commonsqrt}
-%\input{coordination/consensus/benor/commoncoin}
+\section{Implémentation du consensus}
+\subsection{L'algorithme de Ben-Or}
+\input{communication/consensus/benor/hard}
+\input{communication/consensus/benor/filter}
+\input{communication/consensus/benor/aac}
+\input{communication/consensus/benor/safe}
+\input{communication/consensus/benor/benor}
+\input{communication/consensus/benor/commonsqrt}
+\input{communication/consensus/benor/commoncoin}

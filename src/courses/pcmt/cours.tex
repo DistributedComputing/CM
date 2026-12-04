@@ -48,65 +48,63 @@
  
 
 \section{Généralités}
- 
+
 \subsection{Vue générale}
-\input{parallelism/generalities/overview/master}
-\input{parallelism/generalities/overview/overview}
- 
-\subsection{Bibliographie}
-\input{parallelism/generalities/bibliography/bibliography}
+\input[pcmt]{courses/common/introduction/master}
+\input{courses/pcmt/introduction/overview}
+\input{courses/pcmt/introduction/bibliography}
  
 \section{Programmation parallèle}
  
 \subsection{Motivations}
-\input{parallelism/parallelism/motivations/moore}
-\input{parallelism/parallelism/motivations/goal}
-\input{parallelism/parallelism/motivations/approaches1}
-\input{parallelism/parallelism/motivations/approaches2}
-\input{parallelism/parallelism/motivations/languages}
+\input{concurrency/parallelism/motivations/moore}
+\input{concurrency/parallelism/motivations/goal}
+\input{concurrency/parallelism/motivations/approaches1}
+\input{concurrency/parallelism/motivations/approaches2}
+\input{concurrency/parallelism/motivations/languages}
  
 \subsection{Gestion des threads}
-\input{parallelism/parallelism/threads/task}
-\input{parallelism/parallelism/threads/thread}
-\input{parallelism/parallelism/threads/methods}
-\input{parallelism/parallelism/threads/interrupt}
-\input{parallelism/parallelism/threads/executorservice}
-\input{parallelism/parallelism/threads/callable}
-\input{parallelism/parallelism/threads/threadpools}
-\input{parallelism/parallelism/threads/strategies}
+\input{concurrency/parallelism/threads/task}
+\input{concurrency/parallelism/threads/thread}
+\input{concurrency/parallelism/threads/methods}
+\input{concurrency/parallelism/threads/interrupt}
+\input{concurrency/parallelism/threads/executorservice}
+\input{concurrency/parallelism/threads/callable}
+\input{concurrency/parallelism/threads/thread_pools}
+\input{concurrency/parallelism/threads/strategies}
  
 \subsection{Limites de la parallélisation}
-\input{parallelism/parallelism/amdahl/amdahl}
-\input{parallelism/parallelism/amdahl/limits}
-\input{parallelism/parallelism/amdahl/law}
-\input{parallelism/parallelism/amdahl/hypotheses}
+\input{concurrency/parallelism/amdahl/amdahl}
+\input{concurrency/parallelism/amdahl/limits}
+\input{concurrency/parallelism/amdahl/law}
+\input{concurrency/parallelism/amdahl/hypotheses}
  
 \subsection{Introduction à la concurrence}
-\input{parallelism/parallelism/concurrency/problem}
-\input{parallelism/parallelism/concurrency/multithreading}
-\input{parallelism/parallelism/concurrency/differences}
-\input{parallelism/parallelism/concurrency/vocabulary}
-\input{parallelism/parallelism/concurrency/exercise}
+\input{concurrency/parallelism/concurrency/problem}
+\input{concurrency/parallelism/concurrency/multithreading}
+\input{concurrency/parallelism/concurrency/differences}
+\input{concurrency/parallelism/concurrency/vocabulary}
+\input{concurrency/parallelism/concurrency/exercise}
  
 \section{Exécutions concurrentes}
-
+ 
 \subsection{Notion d'asynchronisme}
-\input{parallelism/executions/asynchrony/example}
-\input{parallelism/executions/asynchrony/nondeterminism}
+\input{foundations/shared_memory/asynchrony/example}
+\input{foundations/shared_memory/asynchrony/nondeterminism}
  
 \subsection{Relation happens-before de Lamport}
-\input{parallelism/executions/causal/lamport}
-\input{parallelism/executions/causal/hb}
-\input{parallelism/executions/causal/example}
+\input{foundations/message_passing/causality/lamport}
+\input{foundations/shared_memory/causality/happens_before}
+\input{foundations/shared_memory/causality/example}
  
 \subsection{Cohérence séquentielle}
-\input{parallelism/executions/sequential/definition}
-\input{parallelism/executions/sequential/example}
+\input{foundations/consistency/sequential/definition}
+\input{foundations/consistency/sequential/example}
  
 \subsection{Machine à états d'un programme}
-\input{parallelism/executions/statemachine/definition}
-\input{parallelism/executions/statemachine/example}
-\input{parallelism/executions/statemachine/warning}
+\input{foundations/shared_memory/statemachine/definition}
+\input{foundations/shared_memory/statemachine/example}
+\input{foundations/shared_memory/statemachine/warning}
  
  
 \part{Synchronisation bloquante}
@@ -115,92 +113,90 @@
 \section{Synchronisation par verrous}
  
 \subsection{Section critique}
-\input{blocking/locks/critical/montecarlo}
-\input{blocking/locks/critical/experiment}
-\input{blocking/locks/critical/random}
-\input{blocking/locks/critical/threadlocalrandom}
-\input{blocking/locks/critical/explanation}
-\input{blocking/locks/critical/statemachine}
-\input{blocking/locks/critical/goal}
+\input{concurrency/locks/critical/montecarlo}
+\input{concurrency/locks/critical/experiment}
+\input{concurrency/locks/critical/random}
+\input{concurrency/locks/critical/threadlocalrandom}
+\input{concurrency/locks/critical/explanation}
+\input{concurrency/locks/critical/statemachine}
+\input{concurrency/locks/critical/goal}
  
 \subsection{Utilisation des verrous}
-\input{blocking/locks/usage/lock}
-\input{blocking/locks/usage/incrementations}
-\input{blocking/locks/usage/vocabulary}
-\input{blocking/locks/usage/synchronized}
-\input{blocking/locks/usage/example}
-\input{blocking/locks/usage/grain}
-\input{blocking/locks/usage/readwrite}
-\input{blocking/locks/usage/counter}
-\input{blocking/locks/usage/leaving}
+\input{concurrency/locks/usage/lock}
+\input{concurrency/locks/usage/incrementations}
+\input{concurrency/locks/usage/vocabulary}
+\input{concurrency/locks/usage/synchronized}
+\input{concurrency/locks/usage/example}
+\input{concurrency/locks/usage/grain}
+\input{concurrency/locks/usage/readwrite}
+\input{concurrency/locks/usage/counter}
+\input{concurrency/locks/usage/leaving}
  
 \section{Moniteurs}
  
 \subsection{Attente et signalement}
-\input{blocking/monitors/signals/example}
-\input{blocking/monitors/signals/semaphore}
-\input{blocking/monitors/signals/signaling}
+\input{concurrency/monitors/signals/example}
+\input{concurrency/monitors/signals/semaphore}
+\input{concurrency/monitors/signals/signaling}
  
 \subsection{Notion de moniteur}
-\input{blocking/monitors/examples/intro}
-\input{blocking/monitors/examples/queue}
-\input{blocking/monitors/examples/consumers}
-\input{blocking/monitors/examples/synchronization}
+\input{concurrency/monitors/examples/intro}
+\input{concurrency/monitors/examples/queue}
+\input{concurrency/monitors/examples/synchronization}
  
 \subsection{Utilisation du moniteur \lstinline{Object}}
-\input{blocking/monitors/implementation/object}
-\input{blocking/monitors/implementation/semaphore}
-\input{blocking/monitors/implementation/conditions}
+\input{concurrency/monitors/implementation/object}
+\input{concurrency/monitors/implementation/semaphore}
+\input{concurrency/monitors/implementation/conditions}
  
  
 \part{Correction d'un programme multi-threads}
-
+ 
 \section{Spécification d'un problème concurrent}
 % 
 \subsection{Problèmes de vivacité}
-\input{blocking/specification/liveness/friends}
-\input{blocking/specification/liveness/example}
-\input{blocking/specification/liveness/deadlock}
-\input{blocking/specification/liveness/solution}
-\input{blocking/specification/liveness/starvation}
+\input{foundations/liveness/blocking/friends}
+\input{foundations/liveness/blocking/example}
+\input{foundations/liveness/blocking/deadlock}
+\input{foundations/liveness/blocking/solution}
+\input{foundations/liveness/blocking/starvation}
  
 \subsection{Sûreté et vivacité d'un programme}
-\input{blocking/specification/safelive/safelive}
-\input{blocking/specification/safelive/exercise}
-\input{blocking/specification/safelive/localglobal}
-\input{blocking/specification/safelive/characterization}
+\input{foundations/liveness/properties/safelive}
+\input{foundations/liveness/properties/exercise}
+\input{foundations/liveness/properties/localglobal}
+\input{foundations/liveness/properties/characterization}
  
 \section{Modèles de mémoire}
   
 \subsection{Problèmes de cohérence}
-\input{system/memory/consistency/exercise}
-\input{system/memory/consistency/nonatomic}
-\input{system/memory/consistency/cache}
-\input{system/memory/consistency/timescale}
-\input{system/memory/consistency/compiler}
+\input{concurrency/memory_models/consistency/exercise}
+\input{concurrency/memory_models/consistency/nonatomic}
+\input{concurrency/memory_models/consistency/cache}
+\input{concurrency/memory_models/consistency/timescale}
+\input{concurrency/memory_models/consistency/compiler}
  
 \subsection{La relation happens-before}
-\input{system/memory/hb/jmm}
-\input{system/memory/hb/sw}
-\input{system/memory/hb/happenedbefore}
-\input{system/memory/hb/datarace}
+\input{concurrency/memory_models/happens_before/jmm}
+\input{concurrency/memory_models/happens_before/sw}
+\input{concurrency/memory_models/happens_before/happens_before}
+\input{concurrency/memory_models/happens_before/datarace}
  
 \subsection{Exemples et contre-exemples}
-\input{system/memory/examples/compiler}
-\input{system/memory/examples/future}
-\input{system/memory/examples/pi}
-\input{system/memory/examples/intro}
-\input{system/memory/examples/syncvsvolatile}
+\input{concurrency/memory_models/examples/compiler}
+\input{concurrency/memory_models/examples/future}
+\input{concurrency/memory_models/examples/pi}
+\input{concurrency/memory_models/examples/intro}
+\input{concurrency/memory_models/examples/syncvsvolatile}
  
 \subsection{Le mot-clé volatile}
-\input{system/memory/volatile/volatile}
-\input{system/memory/volatile/cpp}
+\input{concurrency/memory_models/volatile/volatile}
+\input{concurrency/memory_models/volatile/cpp}
  
 \subsection{Registres atomiques et instructions spéciales}
-\input{system/memory/instructions/arrays}
-\input{system/memory/instructions/atomics}
-\input{system/memory/instructions/nonblocking}
- 
+\input{foundations/shared_memory/primitives/arrays}
+\input{foundations/shared_memory/primitives/atomics}
+\input{foundations/shared_memory/primitives/nonblocking}
  
  
 \part{Algorithmes d'Exclusion Mutuelle}
@@ -209,31 +205,31 @@
 \section{Exclusion mutuelle à partir de read/write}
  
 \subsection{Algorithme de Peterson}
-\input{system/locks/peterson/specification}
-\input{system/locks/peterson/1}
-\input{system/locks/peterson/2}
-\input{system/locks/peterson/3}
-\input{system/locks/peterson/peterson}
+\input{synchronization/mutual_exclusion/peterson/specification}
+\input{synchronization/mutual_exclusion/peterson/1}
+\input{synchronization/mutual_exclusion/peterson/2}
+\input{synchronization/mutual_exclusion/peterson/3}
+\input{synchronization/mutual_exclusion/peterson/peterson}
  
 \subsection{Algorithme de la Boulangerie de Lamport}
-\input{system/locks/bakery/simplified}
-\input{system/locks/bakery/complete}
+\input[title={Algorithme de la Boulangerie (version simplifiée)}]{synchronization/mutual_exclusion/bakery/algorithm}
+\input{synchronization/mutual_exclusion/bakery/complete}
  
 \section{Utilisation d'instructions spéciales}
  
 \subsection{Algorithme spin-lock}
-\input{system/locks/spinlock/spinlock}  
+\input{synchronization/mutual_exclusion/spinlock/spinlock}  
  
  
 \section{Conclusion}
  
 \subsection{Bilan}
-\input{system/conclusion/summary/summary}
+\input{courses/pcmt/conclusion/summary}
  
 \subsection{Perspectives}
-\input{system/conclusion/future/future}
-\input{system/conclusion/future/transactions}
- 
+\input{courses/pcmt/conclusion/future}
+\input{courses/pcmt/conclusion/transactions}
+
 \end{document}
 
 \endinput

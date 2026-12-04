@@ -1,0 +1,84 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{saveListing}{queue}
+  (*\Alert{BlockingQueue<Integer> queue}*) = new LinkedBlockingQueue<Integer>(3);
+\end{saveListing}
+
+\begin{saveListing}{producer}
+  new Thread(() -> {
+    int value = 17;
+    while(value != 1) {
+      (*\Alert{queue.put(value);}*)
+      if(value%2 == 0)
+        value = value/2;
+      else value = value*3+1;
+      Thread.sleep(500);
+    }
+    (*\Alert{queue.put(value);}*)
+  }, (*\Structure{``Producer''}*)).start();
+\end{saveListing}
+
+\begin{saveListing}{consumer}
+  new Thread(() -> {
+    int value;
+    do {
+      (*\Alert{value = queue.take();}*)
+      System.out.println(value);
+    } while(value != 1);
+  }, (*\Example{``Consumer''}*)).start();
+\end{saveListing}
+
+\begin{frame}[fragile]{Le problème des producteurs et des consommateurs}
+
+  \on[text, top=-3mm]{
+    \useListing{queue}
+  }
+
+  \on[text, top=3mm, left=.5\textwidth]{
+    \useListing{producer}
+  }
+
+  \on[text, top=3mm, right=.5\textwidth]{
+    \useListing{consumer}
+  }
+
+  \on[y=-1mm, x=20mm]{
+    \begin{tikzpicture}[x=22mm]
+      \node[structure, operation] at (0,0) {producer};
+      \node at (1,0) {
+        \begin{tikzpicture}[queue, size=5mm, alert]
+          \cell{26};
+          \cell{52};
+          \cell{17};
+        \end{tikzpicture}
+      };
+      \node[example, operation] at (2,0) {consumer};
+    \end{tikzpicture}
+  }
+
+  \onExampleBlock[bottom=3mm]{Interface \lstinline{java.util.concurrent.BlockingQueue}}{
+    \begin{tikzpicture}[2Darray, x=18mm, y=6mm, every header/.style={rounded corners=3mm},]
+      \newcolumn[cell={header west}]
+      \newcolumn
+      \newcolumn[width=25mm]
+      \newcolumn
+      \newcolumn[width=30mm]
+      \newrow   [cell={header north}]
+      \movefront
+      \arraymatrix{
+        {           Exception,             Valeur spéciale,      Attente,            Attente bornée                    },
+        {Insérer,   \lstinline+add(e)+,    \lstinline+offer(e)+, \lstinline+put(e)+, {\lstinline+offer(e, time, unit)+}},
+        {Supprimer, \lstinline+remove()+,  \lstinline+poll()+,   \lstinline+take()+, {\lstinline+poll(time, unit)+}    },
+        {Regarder,  \lstinline+element()+, \lstinline+peek()+,,}}
+    \end{tikzpicture}
+  }
+
+  \footnoterefgithub{monitors}{ProducerConsumer}
+
+\end{frame}
+
+\endgroup
+\endinput

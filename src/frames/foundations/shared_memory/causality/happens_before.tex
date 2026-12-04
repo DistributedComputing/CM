@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{La relation \og happened before \fg (ordre causal)}
+
+  \begin{block}{Définition -- Happened before}
+    $\mapsto$ est la plus petite relation telle que,
+    pour tous pas $e$ et $e'$ d'une même exécution,
+    \structure{$e\mapsto e'$} si l'une des trois conditions s'applique :
+    \begin{description}[Précédence sémantique :]
+    \item[Ordre de programme :] le même thread produit $e$ puis $e'$
+    \item[Précédence sémantique :] à préciser plus tard
+      \begin{itemize}
+      \item Par exemple, $e = \text{\lstinline{t.start()}}$ et $e'$ produit par $t$
+      \item Par exemple, $e$ produit par $t$ et $e' = \text{\lstinline{t.join()}}$
+      \end{itemize}
+    \item[Transitivité :] $\exists e'', e\mapsto e'' \mapsto e'$
+    \end{description}
+
+    \alert{Attention :} $\mapsto$ est seulement un ordre \alert{partiel} strict !
+  \end{block}
+
+
+  \begin{block}{Définition -- Concurrence}
+    On dit que deux pas $e$ et $e'$ sont \structure{concurrents}, noté $\structure{e || e'}$
+    s'ils ne sont pas compabables par $\mapsto$ :
+    $$\alert{e || e' \quad\Leftrightarrow\quad  e\not\mapsto e' \quad\land\quad e'\not\mapsto e}.$$
+  \end{block}
+  
+  \footnoteref{L. Lamport. \textit{Time, clocks, and the ordering of events in a distributed system.} CACM (1978)}
+
+\end{frame}
+
+\endgroup
+\endinput
