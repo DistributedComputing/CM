@@ -41,7 +41,7 @@ HANDOUT_BUILDDIR := $(COURSE_BUILDDIR)/handout
 COURSE_DOCSDIR   := $(DOCSDIR)/$(COURSE)
 HANDOUT_DOCSDIR  := $(COURSE_DOCSDIR)/handout
 
-PDFLATEX ?= pdflatex
+PDFLATEX ?= python3 latex-libs/prettytex.py pdflatex
 _PASSES  := 2
 PDFLATEX_FLAGS := -halt-on-error -interaction=nonstopmode
 
