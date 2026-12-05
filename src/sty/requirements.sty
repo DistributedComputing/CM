@@ -2,7 +2,7 @@
 % Author: Matthieu Perrin
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{requirements}[2026/09/11 Shared Configurations of the DistributedComputing Courses]
+\ProvidesPackage{src/sty/requirements}[2026/09/11 Shared Configurations of the DistributedComputing Courses]
 
 
 \def\input@path{{src/frames}}
@@ -86,6 +86,16 @@
   default configuration/.append style=fg highlighted,
   default operation/.append style={highlighted},
 }
+
+\pdfstringdefDisableCommands{%
+  \def\structure#1{#1}%
+  \def\alert#1{#1}%
+  \def\example#1{#1}%
+  \def\\{ }%
+}
+
+\RequirePackage{silence}
+\WarningFilter{latex}{Label(s) may have changed}
 
 \mode<all>
 \endinput
