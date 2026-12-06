@@ -15,7 +15,6 @@
 
 \SetKwMessage{MSG}{msg}
 
-
 \begin{frame}{Un deuxième exemple}
 
   \on[top, left=.5\textwidth]{
@@ -57,10 +56,11 @@
   }
 
   \onBlock<3->[bottom]{6 exécutions concrètes possibles (sans crash)}{
-    \begin{tikzpicture}[y=13mm, anchor=center, x=36mm]
+    \centering
+    \begin{tikzpicture}[y=13mm, anchor=center, x=35mm]
 
       \uncover<3-> {
-        \node (H1) at (0,1) {
+        \node[inner sep=2pt] (H1) at (0,1) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);
@@ -71,7 +71,7 @@
       }
 
       \uncover<4-> {
-        \node (H2) at (1,1) {
+        \node[inner sep=2pt] (H2) at (1,1) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);
@@ -82,7 +82,7 @@
       }
 
       \uncover<5-> {
-        \node (H3) at (2,1) {
+        \node[inner sep=2pt] (H3) at (2,1) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);
@@ -93,7 +93,7 @@
       }
 
       \uncover<6-> {
-        \node (H4) at (0,0) {
+        \node[inner sep=2pt] (H4) at (0,0) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);
@@ -104,7 +104,7 @@
       }
 
       \uncover<7-> {
-        \node (H5) at (1,0) {
+        \node[inner sep=2pt] (H5) at (1,0) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);
@@ -115,7 +115,7 @@
       }
 
       \uncover<8-> {
-        \node (H6) at (2,0) {
+        \node[inner sep=2pt] (H6) at (2,0) {
           \begin{tikzpicture}[y=5mm, x=5mm]
             \draw[process] (0,1) node[left]{$p_1$} to (5,1);
             \draw[process] (0,0) node[left]{$p_2$} to (5,0);

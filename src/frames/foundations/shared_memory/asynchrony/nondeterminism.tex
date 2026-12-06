@@ -5,7 +5,7 @@
 
 \begin{frame}[fragile]{Non déterminisme des sorties du programme}
 
-  \begin{block}{Une exécution possible}
+  \onBlock[top=-4mm]{Une exécution possible}{
     \begin{tikzpicture}[x=13mm, y=7mm]\footnotesize
       \draw[alert,     process] (1.0, 3) node (t1) [left]{$t1$}   to[horizontal] (4.5,0);
       \draw[structure, process] (0.0, 2) node (tm) [left]{$main$} to[horizontal] (7.5,0);
@@ -21,23 +21,23 @@
       \node[alert    , operation]                  (11) at (3.5,0|-t1) {$print(world)$};
       \node[example  , operation, text width=30mm] (21) at (3.5,0|-t2) {$print(multithreaded)$};
     \end{tikzpicture}
-  \end{block}
+  }
 
-  \begin{block}{Asynchronisme}
+  \onBlock[y=-8mm]{Asynchronisme}{
     Il est impossible de prévoir la vitesse d'exécution :
     \begin{itemize}
     \item  d'un thread par rapport à un autre,
     \item  d'une portion de code exécutée par un thread par rapport à une autre,
     \item  d'une exécution d'un thread par rapport à une autre.
     \end{itemize}
-  \end{block}
+  }
 
-  \begin{alertblock}{Question}
+  \onAlertBlock[bottom]{Question}{
     \begin{itemize}
     \item Un programme n'est correct que si toutes ses exécutions le sont.
     \item Comment raisonner sur les exécutions concurrentes ?
     \end{itemize}
-  \end{alertblock}
+  }
 
 \end{frame}
 

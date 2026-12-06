@@ -5,7 +5,7 @@
 
 \tikzset{
   sshape/.style={
-    text width=15mm,
+    text width=16mm,
     rectangle,
     rounded corners,
     fill=black!10,
@@ -22,7 +22,7 @@
 \begin{frame}{Incrémentations concurrentes}
   
   \on[y=-3mm]{
-    \begin{tikzpicture}[automaton, x=24mm, y=16mm]
+    \begin{tikzpicture}[automaton, x=22mm, y=15mm]
 
       \state[sshape,initial]                       (04) at (0,4) {\scontent {\example{lock()}}   {\alert{lock()}}   {0} {free} };
       \state[sshape]                               (03) at (0,3) {\scontent {lock()}             {\alert{get()}}    {0} {\alert{t2}} };

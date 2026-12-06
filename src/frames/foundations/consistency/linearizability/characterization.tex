@@ -5,14 +5,14 @@
 
 \begin{frame}{Caractérisation}
 
-  \begin{block}{Point de linéarisation}
+  \onBlock[top=-4mm]{Point de linéarisation}{
     Un objet partagé est linéarisable si, et seulement si : \\
     le résultat observable des opérations sur l'objet partagé d'une exécution est le même que si
     \alert{chaque opération avait lieu en un point atomique
       situé entre son début et sa fin.}
-  \end{block}
+  }
 
-  \begin{exampleblock}{Exemple}
+  \onExampleBlock[y=-2mm]{Exemple}{
     \begin{center}
       \begin{tikzpicture}[y=7mm]
         \draw[example, process] (0,2) node[left] (C)  {$Counter$} to[horizontal] (8,0);
@@ -25,15 +25,15 @@
         \draw[example, lin point] (g.north) to[vertical] (C);
       \end{tikzpicture}
     \end{center}
-  \end{exampleblock}
+  }
 
-  \begin{alertblock}{Propriétés}
+  \onAlertBlock[bottom=-2mm]{Propriétés}{
     \begin{itemize}
     \item La linéarisabilité est composable
     \item La linéarisabilité implique la cohérence séquentielle
     \item Si chaque objet est linéarisable, l'exécution est SC
     \end{itemize}
-  \end{alertblock}
+  }
 
 \end{frame}
 

@@ -121,7 +121,8 @@
   }
 
   \obAlertBlock<3-5>[y=-10mm, anchor=north]{Contre-exemple}{
-    \begin{tikzpicture}[anchor=mid, x=15mm]
+    \centering
+    \begin{tikzpicture}[anchor=mid, x=14mm]
       \draw<3-4>[process] (0,1) node[left]{$T_1$} to[horizontal] (7,0);
       \draw<3-5>[process] (0,0) node[left]{$T_2$} to[horizontal] (7,0);
       \draw<5>  [crashed] (0,1) node[left]{$T_1$} to[horizontal] (2.6,0);

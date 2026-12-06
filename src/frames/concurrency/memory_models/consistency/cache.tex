@@ -3,84 +3,84 @@
 
 \begingroup
 
-  \tikzset{
-    uma/.style={
-      minimum width=10mm,
-      rectangle,
-      rounded corners=2pt,
-      draw,
-      ultra thin,
-      inner sep= 2pt,
-      outer sep=0pt,
-      fill=black!30,
-      highlighted,
-    },
-    bus/.style={
-      uma,
-      minimum width=43mm,
-      inner sep=.7pt,
-      rounded corners=.35pt,
-    },
+\tikzset{
+  uma/.style={
+    minimum width=10mm,
+    rectangle,
+    rounded corners=2pt,
+    draw,
+    ultra thin,
+    inner sep= 2pt,
+    outer sep=0pt,
+    fill=black!30,
+    highlighted,
+  },
+  bus/.style={
+    uma,
+    minimum width=43mm,
+    inner sep=.7pt,
+    rounded corners=.35pt,
+  },
+}
+
+\begin{saveListing}{caches}
+  class Caches {
+    static int (*\Structure{x = 0,}  \Alert{y = 0;}*)
+    public static void main(String args[]) {
+      new Thread(() -> {
+        (*\Structure{x = 1;}*)
+        System.out.println( (*\Alert{y}*) );
+      }).start();
+      new Thread(() -> {
+        (*\Alert{y = 1;}*)
+        System.out.println( (*\Structure{x}*) );
+      }).start();
+    }
   }
+\end{saveListing}
 
 \begin{frame}[fragile]{Que peut-on observer ?}
 
-  \vspace{-25mm}
-  \begin{lstlisting}[gobble=4]
-    class Caches {
-      static int (*\Structure{x = 0,}  \Alert{y = 0;}*)
-      public static void main(String args[]) {
-        new Thread(() -> {
-          (*\Structure{x = 1;}*)
-          System.out.println( (*\Alert{y}*) );
-        }).start();
-        new Thread(() -> {
-          (*\Alert{y = 1;}*)
-          System.out.println( (*\Structure{x}*) );
-        }).start();
-      }
-    }
-  \end{lstlisting}
+  \on[text,top]{\useListing{caches}}
   
-  \uncover<2>{
-    \onBlock[right=.42\textwidth, y=10mm]{Architectures UMA\\ (Uniform Memory Access)}{
-      \centering
-      \begin{tikzpicture}[x=11mm, y=4mm]
-        \footnotesize
-        \node[uma, alert, minimum width=43mm] (m1) at (1.5, 0)   {Mémoire};
-        \node[bus           ] (b1) at (1.5, 1)   {};
-        \node[uma, example  ] (c1) at (0,2) {Cache};
-        \node[uma, example  ] (c2) at (1,2) {Cache};
-        \node[uma, example  ] (c3) at (2,2) {Cache};
-        \node[uma, example  ] (c4) at (3,2) {Cache};
-        \node[uma, structure] (p1) at (0,3) {C\oe ur};
-        \node[uma, structure] (p2) at (1,3) {C\oe ur};
-        \node[uma, structure] (p3) at (2,3) {C\oe ur};
-        \node[uma, structure] (p4) at (3,3) {C\oe ur};
-        \node[anchor=west] at (b1.east)   {Bus};
-        \draw (m1.north) to[vertical] (b1.south);
-        \draw (p1.south) to[vertical] (c1.north);
-        \draw (p2.south) to[vertical] (c1.north);
-        \draw (p3.south) to[vertical] (c1.north);
-        \draw (p4.south) to[vertical] (c1.north);
-        \draw (c1.south) to[vertical] (b1.north);
-        \draw (c2.south) to[vertical] (b1.north);
-        \draw (c3.south) to[vertical] (b1.north);
-        \draw (c4.south) to[vertical] (b1.north);
-      \end{tikzpicture}
-    }
-    \onExampleBlock[y=-15mm]{Mot-clé \lstinline{volatile int x;} (depuis Java 5)}{
-      \begin{itemize}
-      \item Tout le cache est invalidé \structure{avant chaque lecture}  de $x$
-      \item Tout le cache est invalidé \structure{après chaque écriture} de $x$
-      \item Le cache n'est pas invalidé \structure{pendant} une lecture ou écriture de $x$ 
-      \end{itemize}
-    }
-    \onAlertBlock[y=-35mm]{Attention}{
-      \begin{itemize}
-      \item Une invalidation de cache est très inefficace !
-      \end{itemize}
-    }
+  \onBlock<2->[x=.60\textwidth, y=12mm]{Architectures UMA\\ (Uniform Memory Access)}{
+    \begin{tikzpicture}[x=11mm, y=4mm]
+      \footnotesize
+      \node[uma, alert, minimum width=43mm] (m1) at (1.5, 0)   {Mémoire};
+      \node[bus           ] (b1) at (1.5, 1)   {};
+      \node[uma, example  ] (c1) at (0,2) {Cache};
+      \node[uma, example  ] (c2) at (1,2) {Cache};
+      \node[uma, example  ] (c3) at (2,2) {Cache};
+      \node[uma, example  ] (c4) at (3,2) {Cache};
+      \node[uma, structure] (p1) at (0,3) {C\oe ur};
+      \node[uma, structure] (p2) at (1,3) {C\oe ur};
+      \node[uma, structure] (p3) at (2,3) {C\oe ur};
+      \node[uma, structure] (p4) at (3,3) {C\oe ur};
+      \node[anchor=west] at (b1.east)   {Bus};
+      \draw (m1.north) to[vertical] (b1.south);
+      \draw (p1.south) to[vertical] (c1.north);
+      \draw (p2.south) to[vertical] (c1.north);
+      \draw (p3.south) to[vertical] (c1.north);
+      \draw (p4.south) to[vertical] (c1.north);
+      \draw (c1.south) to[vertical] (b1.north);
+      \draw (c2.south) to[vertical] (b1.north);
+      \draw (c3.south) to[vertical] (b1.north);
+      \draw (c4.south) to[vertical] (b1.north);
+    \end{tikzpicture}
+  }
+
+  \onExampleBlock<2->[y=-15mm]{Mot-clé \texttt{\mdseries\upshape volatile int x;} (depuis Java 5)}{
+    \begin{itemize}
+    \item Tout le cache est invalidé \structure{avant chaque lecture}  de $x$
+    \item Tout le cache est invalidé \structure{après chaque écriture} de $x$
+    \item Le cache n'est pas invalidé \structure{pendant} une lecture ou écriture de $x$ 
+    \end{itemize}
+  }
+  
+  \onAlertBlock<2->[y=-35mm]{Attention}{
+    \begin{itemize}
+    \item Une invalidation de cache est très inefficace !
+    \end{itemize}
   }
   
 \end{frame}

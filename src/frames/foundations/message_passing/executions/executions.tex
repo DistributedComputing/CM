@@ -5,9 +5,11 @@
 
 \begin{frame}{Exécutions concrètes d'un algorithme}
 
-  Exécution concrète = chemin admissible dans un système de transitions.
-
-  \begin{block}{Configuration globale du système}
+  \on[top=-2mm]{
+    Exécution concrète = chemin admissible dans un système de transitions.
+  }
+  
+  \onBlock[top]{Configuration globale du système}{
     La \alert{configuration globale} est définie par un tuple \alert{$\langle q_1, ..., q_i, ..., q_n, M \rangle$} :
     \begin{itemize}
     \item L'état local \alert{$q_i$} de chaque processus $p_i$ contenant :
@@ -17,9 +19,9 @@
       \end{description}
     \item L'ensemble \alert{$M$} des messages en cours d'acheminement
     \end{itemize}
-  \end{block}
+  }
 
-  \begin{block}{Transitions}
+  \onBlock[bottom]{Transitions}{
     Un \alert{ordonnanceur} (non-déterministe) décide le prochain pas parmi :
     \begin{description}[Réception]
     \item[Pas local] de $p_i$ (accès aux variables locales, appel de fonctions, etc)
@@ -32,10 +34,11 @@
       \end{itemize}
     \item[Réception] d'un message $m$ par $p_j$ de la part de $p_i$ 
       \begin{itemize}
-      \item $\structure{\langle q_1, ..., \alert{q_j}, ..., q_n, \alert{M} \rangle \leadsto \langle q_1, ..., \alert{q_j'}, ..., q_n, \alert{M \setminus \{\langle p_i, p_j, m \rangle\}} \rangle}$
+      \item $\structure{\langle q_1, ..., \alert{q_j}, ..., q_n, \alert{M} \rangle \leadsto \langle q_1, ..., \alert{q_j'}, ..., q_n,
+        \alert{M \setminus \{\langle p_i, p_j, m \rangle\}} \rangle}$
       \end{itemize}
     \end{description}
-  \end{block}
+  }
 
 \end{frame}
 

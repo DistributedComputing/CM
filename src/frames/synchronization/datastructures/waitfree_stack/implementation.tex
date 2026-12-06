@@ -6,7 +6,7 @@
 \begin{saveListing}{stack}
   public class WaitFreeStack<T> {
     private final (*\Exampleb<1>{AtomicInteger range}*) = new AtomicInteger(0);
-    private final (*\Structureb<1>{AtomicReferenceArray<T> items;}*) // Tableau infini (voir TD)
+    private final (*\Structureb<1>{AtomicReferenceArray<T> items;}*) // Tableau infini
 
     public void push(T value) {
       int i = (*\Alertb<2-3>{range.getAndIncrement();}*) // Attention : deux instructions

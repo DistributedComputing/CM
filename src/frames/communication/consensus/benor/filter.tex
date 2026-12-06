@@ -21,7 +21,6 @@
   },
 }
 
-
 \begin{frame}{L'algorithme de filtre $(t < \frac{n}{2})$}
 
   \on[top=-3mm]{
@@ -44,7 +43,7 @@
     \end{algorithm}
   }
 
-  \ob<2>[y=13mm, right=.5\textwidth]{
+  \ob<2>[y=13mm, x=.25\textwidth]{
     \begin{tikzpicture}[y=10mm]
       \draw[process] (0,2) node[left]{$p_1$} to (5,2);
       \draw[process] (0,1) node[left]{$p_2$} to (5,1);
@@ -67,22 +66,22 @@
     \end{tikzpicture}
   }
   
-  \ob<3>[y=13mm, right=.5\textwidth]{
+  \ob<3>[y=13mm, x=.25\textwidth]{
     \begin{tikzpicture}[y=10mm]
       \draw[process] (0,2) node[left]{$p_1$} to (5,2);
       \draw[process] (0,1) node[left]{$p_2$} to (5,1);
       \draw[process] (0,0) node[left]{$p_3$} to (5,0);
 
-      \node[alert,     operation, minimum width=35mm] (f1) at (2,2) {$\Filter(\bullet) \rightarrow \{\example{\bullet}, \alert{\bullet}\}$};
+      \node[alert,   operation, minimum width=35mm] (f1) at (2,2) {$\Filter(\bullet) \rightarrow \{\example{\bullet}, \alert{\bullet}\}$};
       \node[example, operation, minimum width=35mm] (f2) at (2,1) {$\Filter(\bullet) \rightarrow \{\example{\bullet}, \alert{\bullet}\}$};
       \node[example, operation, minimum width=35mm] (f3) at (2,0) {$\Filter(\bullet) \rightarrow \{\example{\bullet}\}$};
       
-      \draw[alert!50,     message]   (f1.west) to[bend left=40]   (4.7,0);
+      \draw[alert!50,   message]   (f1.west) to[bend left=40]   (4.7,0);
       \draw[example!50, message]   (f3.west) to[bend right=40]  (4.7,2);
       \draw[example!50, message]   (f3.west) to[bend above]     (4.5,1);
 
-      \draw[alert,     message]   (f1.west) to[bend left]     ([xshift=4mm]f1.west);
-      \draw[alert,     message]   (f1.west) to[bend below]    (f2.east);
+      \draw[alert,   message]   (f1.west) to[bend left]     ([xshift=4mm]f1.west);
+      \draw[alert,   message]   (f1.west) to[bend below]    (f2.east);
       \draw[example, message]   (f2.west) to[bend above]    (f1.east);
       \draw[example, message]   (f2.west) to[bend right]    ([xshift=4mm]f2.west);
       \draw[example, message]   (f2.west) to[bend below]    (f3.east);
@@ -90,7 +89,7 @@
     \end{tikzpicture}
   }
 
-  \on<4>[y=13mm, right=.5\textwidth]{
+  \on<4>[y=13mm, x=.25\textwidth]{
     \begin{tikzpicture}[y=10mm]
       \draw[process] (0,2) node[left]{$p_1$} to (5,2);
       \draw[process] (0,1) node[left]{$p_2$} to (5,1);

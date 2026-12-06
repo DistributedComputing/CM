@@ -25,7 +25,7 @@
     \end{algorithm}
   }
 
-  \on[y=13mm, right=.5\textwidth]{
+  \on[y=13mm, x=.25\textwidth]{
     \begin{tikzpicture}[y=10mm]
       \draw[process] (0,1) node[left]{$p_1$} node[replica      ] {$\varepsilon$} to (5,1) node[replica, above left] {$\alert{a} \cdot \example{b}$} ;
       \draw[process] (0,0) node[left]{$p_2$} node[replica below] {$\varepsilon$} to (5,0) node[replica, below left] {$\example{b} \cdot \alert{a}$} ;
@@ -55,7 +55,7 @@
     \end{algorithm}
   }
   
-  \on<2->[y=-24mm, right=.5\textwidth]{
+  \on<2->[y=-24mm, x=.25\textwidth]{
     \begin{tikzpicture}[y=10mm]
       \draw[process] (0,1) node[left]{$p_1$} node[replica      ] {$\emptyset$} to (5,1) node[replica, above left] {$\{\alert{a}, \example{b}\}$} ;
       \draw[process] (0,0) node[left]{$p_2$} node[replica below] {$\emptyset$} to (5,0) node[replica, below left] {$\{\alert{a}, \example{b}\}$} ;

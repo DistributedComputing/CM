@@ -3,39 +3,37 @@
 
 \begingroup
 
-\begin{frame}[fragile]{Le moniteur universel en Java (\lstinline|java.lang.Object|)}
+\begin{frame}[fragile]{Le moniteur universel en Java (\texttt{\mdseries\upshape java.lang.Object})}
 
-  \vfill    
-  \begin{block}{\lstinline|public final void java.lang.Object.wait() throws InterruptedException|}
+  \onBlock[top=-4mm]{\texttt{\mdseries\upshape public final void java.lang.Object.wait()}}{
     \begin{itemize}
-    \item Met le thread en attente sur l'objet verrouillé.
+    \item \vspace{-1mm} Met le thread en attente sur l'objet verrouillé.
     \item Il doit \alert{posséder} le verrou de l'objet sur lequel il se met en attente.
     \item Lorsqu'il entre en attente, il \alert{relâche}  le verrou.
+    \item Lève \lstinline{InterruptedException} si l'attente est interrompue
     \end{itemize}
-  \end{block}
+  }
 
-  \vfill    
-  \begin{block}{\lstinline|public final void java.lang.Object.notify()|}
+  \onBlock[y=0mm]{\texttt{\mdseries\upshape public final void java.lang.Object.notify()}}{
     \begin{itemize}
-    \item Réveille un des threads en attente sur l'objet verrouillé.
+    \item \vspace{-1mm} Réveille un des threads en attente sur l'objet verrouillé.
     \item Le thread réveillé doit \alert{acquérir} le verrou.
     \end{itemize}
-  \end{block}
+  }
 
-  \vfill    
-  \begin{block}{\lstinline|public final void java.lang.Object.notifyAll()|}
+  \onBlock[y=-17mm]{\texttt{\mdseries\upshape public final void java.lang.Object.notifyAll()}}{
     \begin{itemize}
-    \item Pareil mais réveille tous les threads en attente sur l'objet verrouillé.
+    \item \vspace{-1mm} Pareil mais réveille tous les threads en attente sur l'objet verrouillé.
     \end{itemize}
-  \end{block}
-  \vfill
-  \begin{alertblock}{Point vocabulaire}
+  }
+
+  \onAlertBlock[bottom=-1mm]{Point vocabulaire}{
     \begin{itemize}
-    \item Un thread demandant l'accès à un code déjà verrouillé est \alert{bloqué}.
+    \item \vspace{-1mm} Un thread demandant l'accès à un code déjà verrouillé est \alert{bloqué}.
     \item Un  thread qui  est mis  en pause  par l'opération wait est \alert{en attente}.      
     \end{itemize}
-  \end{alertblock}
-  \vfill
+  }
+  
 \end{frame}
 
 \endgroup
